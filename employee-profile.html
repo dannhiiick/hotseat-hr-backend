@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Профиль сотрудника — Горячий Стул</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/employees.css">
+  <!-- Load Chart.js CDN for radar and line charts -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <!-- Dynamic Header loaded via JS -->
+  <div id="nav-container"></div>
+
+  <div class="app-layout">
+    <!-- Dynamic Sidebar loaded via JS -->
+    <div id="sidebar-container"></div>
+
+    <main class="main-content">
+      <div class="page-header flex justify-between items-center" style="margin-bottom: var(--space-8); gap: var(--space-4);">
+        <div>
+          <a href="employees.html" id="back-to-employees" class="btn btn--ghost btn--sm" style="margin-bottom: var(--space-2); padding: 0;">&larr; Назад к сотрудникам</a>
+          <h1 class="page-header__title" id="profile-title-name">Профиль сотрудника</h1>
+          <p class="page-header__subtitle">Индивидуальные оценки, динамика и история отзывов с сессий «Горячий стул».</p>
+        </div>
+        <a href="chat.html" class="btn btn--primary" id="profile-chat-link">Написать</a>
+      </div>
+
+      <div class="profile-grid">
+        <!-- LEFT COLUMN: Profile info & Radar Chart -->
+        <div class="profile-sidebar">
+          
+          <!-- Detailed info card -->
+          <div class="card text-center profile-card--detailed">
+            <div class="score-badge" id="profile-avg-score-badge">5.0</div>
+            <h3 id="profile-name" style="margin-bottom: 2px;">Загрузка...</h3>
+            <p id="profile-role" style="font-size: var(--fs-sm); color: var(--text-tertiary); margin-bottom: var(--space-4);">Должность</p>
+            
+            <div class="divider" style="margin: var(--space-3) 0;"></div>
+            
+            <div style="text-align: left; font-size: var(--fs-xs); display: flex; flex-direction: column; gap: var(--space-3);">
+              <div>
+                <span style="color: var(--text-tertiary);">Email:</span>
+                <span id="profile-email" style="float: right; font-weight: var(--fw-medium);">...</span>
+              </div>
+              <div>
+                <span style="color: var(--text-tertiary);">Телефон:</span>
+                <span id="profile-phone" style="float: right; font-weight: var(--fw-medium);">...</span>
+              </div>
+              <div>
+                <span style="color: var(--text-tertiary);">Telegram:</span>
+                <span id="profile-telegram" style="float: right; font-weight: var(--fw-medium);">...</span>
+              </div>
+              <div>
+                <span style="color: var(--text-tertiary);">Компания:</span>
+                <span id="profile-company" style="float: right; font-weight: var(--fw-medium);">...</span>
+              </div>
+              <div>
+                <span style="color: var(--text-tertiary);">Коммуникации:</span>
+                <span id="profile-communications" style="float: right; font-weight: var(--fw-medium);">0</span>
+              </div>
+              <div>
+                <span style="color: var(--text-tertiary);">Задачи:</span>
+                <span id="profile-tasks" style="float: right; font-weight: var(--fw-medium);">0</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Radar Chart Card -->
+          <div class="card flex flex-col gap-4">
+            <h5 style="margin: 0; text-align: center;">Карта компетенций</h5>
+            <div class="divider" style="margin: 0;"></div>
+            <div class="radar-chart-container">
+              <canvas id="radar-chart"></canvas>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- RIGHT COLUMN: Analytics, history, coaching tips -->
+        <div class="flex flex-col gap-6" style="flex: 1;">
+          
+          <!-- Strengths / Growth areas & AI Recommendations -->
+          <div class="grid grid-2 gap-6">
+            <div class="card flex flex-col gap-3">
+              <h6 style="margin: 0; color: var(--success);">Сильные стороны</h6>
+              <div class="divider" style="margin: 0;"></div>
+              <div class="tags-list" id="profile-strengths-tags">
+                <!-- Rendered dynamically -->
+              </div>
+            </div>
+            
+            <div class="card flex flex-col gap-3">
+              <h6 style="margin: 0; color: var(--warning);">Зоны роста</h6>
+              <div class="divider" style="margin: 0;"></div>
+              <div class="tags-list" id="profile-growth-tags">
+                <!-- Rendered dynamically -->
+              </div>
+            </div>
+          </div>
+
+          <!-- AI Coaching Tips Card -->
+          <div class="card card--glass flex flex-col gap-3" style="border-color: var(--border-hover);">
+            <div class="flex items-center gap-2">
+              <h5 style="margin: 0;">Рекомендации ИИ по развитию</h5>
+            </div>
+            <div class="divider" style="margin: 0;"></div>
+            <div id="ai-coaching-recommendations" style="font-size: var(--fs-sm); color: var(--text-secondary); line-height: 1.5;">
+              Загрузка рекомендаций по развитию...
+            </div>
+          </div>
+
+          <!-- Historical progression chart -->
+          <div class="card flex flex-col gap-4">
+            <h5 style="margin: 0;">Динамика оценок</h5>
+            <div class="divider" style="margin: 0;"></div>
+            <div style="height: 220px; width: 100%;">
+              <canvas id="trend-chart"></canvas>
+            </div>
+          </div>
+
+          <!-- Employee Tasks Card -->
+          <div class="card flex flex-col gap-4">
+            <div class="flex justify-between items-center">
+              <h5 style="margin: 0;">Задачи сотрудника</h5>
+              <span class="badge badge--neutral" id="tasks-history-count">0 задач</span>
+            </div>
+            <div class="divider" style="margin: 0;"></div>
+            
+            <div class="feedback-list" id="tasks-history-list">
+              <div class="skeleton" style="height: 80px;"></div>
+            </div>
+          </div>
+
+          <!-- Feedback History -->
+          <div class="card flex flex-col gap-4">
+            <div class="flex justify-between items-center">
+              <h5 style="margin: 0;">История отзывов</h5>
+              <span class="badge badge--neutral" id="feedback-history-count">0 отзывов</span>
+            </div>
+            <div class="divider" style="margin: 0;"></div>
+            
+            <div class="feedback-list" id="feedback-history-list">
+              <!-- Loaded dynamically -->
+              <div class="skeleton" style="height: 80px;"></div>
+            </div>
+          </div>
+
+          <!-- Communication History -->
+          <div class="card flex flex-col gap-4">
+            <div class="flex justify-between items-center">
+              <h5 style="margin: 0;">История коммуникаций</h5>
+              <span class="badge badge--neutral" id="communication-history-count">0 сообщений</span>
+            </div>
+            <div class="divider" style="margin: 0;"></div>
+            <div class="feedback-list" id="communication-history-list">
+              <div class="skeleton" style="height: 80px;"></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/employee-profile.js"></script>
+</body>
+</html>

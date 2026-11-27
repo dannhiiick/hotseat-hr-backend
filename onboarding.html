@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Обучение правилам — Горячий Стул</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/onboarding.css">
+</head>
+<body>
+
+  <!-- Dynamic Header loaded via JS -->
+  <div id="nav-container"></div>
+
+  <div class="app-layout">
+    <!-- Dynamic Sidebar loaded via JS -->
+    <div id="sidebar-container"></div>
+
+    <main class="main-content">
+      <div class="page-header">
+        <h1 class="page-header__title">Обучение правилам и принципам</h1>
+        <p class="page-header__subtitle">Пройдите интерактивный курс перед началом работы с инструментом «Горячий стул».</p>
+      </div>
+
+      <div class="card card--glass onboarding-card">
+        <!-- Progress Bar / Tabs -->
+        <div class="onboarding-steps flex justify-between">
+          <button class="step-btn active" id="btn-step-1" onclick="switchStep(1)">
+            <span class="step-num">1</span>
+            <span class="step-text">Концепция</span>
+          </button>
+          <button class="step-btn" id="btn-step-2" onclick="switchStep(2)">
+            <span class="step-num">2</span>
+            <span class="step-text">9 Правил ИИ</span>
+          </button>
+          <button class="step-btn" id="btn-step-3" onclick="switchStep(3)">
+            <span class="step-num">3</span>
+            <span class="step-text">Кейсы</span>
+          </button>
+          <button class="step-btn" id="btn-step-4" onclick="switchStep(4)">
+            <span class="step-num">4</span>
+            <span class="step-text">Тест готовности</span>
+          </button>
+          <button class="step-btn" id="btn-step-5" onclick="switchStep(5)">
+            <span class="step-num">5</span>
+            <span class="step-text">Запуск</span>
+          </button>
+        </div>
+
+        <div class="divider" style="margin: var(--space-4) 0 var(--space-6);"></div>
+
+        <!-- STEP 1: CONCEPT -->
+        <div class="onboarding-tab-content" id="step-content-1">
+          <div class="flex gap-6 items-center flex-wrap">
+            <div style="flex: 1; min-width: 300px;">
+              <h2>Что такое «Горячий стул»?</h2>
+              <p style="margin-top: var(--space-3); line-height: 1.6;">
+                <strong>«Горячий стул»</strong> — это мощный HR-инструмент групповой обратной связи. 
+                Каждый член команды поочередно занимает «горячее место», а остальные высказывают ему честные, 
+                развивающие и поддерживающие рабочие комментарии.
+              </p>
+              <p style="margin-top: var(--space-3); line-height: 1.6;">
+                Малый бизнес редко имеет штатного HR-специалиста для безопасного проведения ретроспектив. 
+                Наш обучающий <strong>ИИ-агент</strong> выступает в роли цифрового фасилитатора:
+              </p>
+              <ul style="margin-top: var(--space-3); padding-left: var(--space-4); display: flex; flex-direction: column; gap: var(--space-2); line-height: 1.5;">
+                <li><strong>Безопасность:</strong> ИИ мгновенно модерирует и останавливает оскорбления или некорректные высказывания.</li>
+                <li><strong>Конструктивность:</strong> ИИ помогает на месте переформулировать токсичный фидбек в полезный.</li>
+                <li><strong>Аналитика:</strong> На основе сессий формируется карта компетенций (паутина) и рекомендации по развитию.</li>
+              </ul>
+            </div>
+            <div class="card card--glass" style="max-width: 350px; background: rgba(52, 152, 219, 0.05); border-color: rgba(52, 152, 219, 0.2); padding: var(--space-6);">
+              <h5 style="margin: 0; color: var(--accent);">Ценность для команды</h5>
+              <div class="divider" style="margin: var(--space-2) 0;"></div>
+              <p style="font-size: var(--fs-sm); line-height: 1.5; color: var(--text-secondary);">
+                Инструмент повышает прозрачность отношений в команде, снижает уровень замалчиваемых конфликтов, 
+                проясняет ожидания и стимулирует профессиональный рост каждого сотрудника за счет регулярного 
+                и безопасного обмена развивающей обратной связью.
+              </p>
+            </div>
+          </div>
+          <div class="flex justify-end" style="margin-top: var(--space-6);">
+            <button class="btn btn--primary" onclick="switchStep(2)">Далее &rarr;</button>
+          </div>
+        </div>
+
+        <!-- STEP 2: RULES -->
+        <div class="onboarding-tab-content hidden" id="step-content-2">
+          <h2>9 Запрещенных Зон (Модерация ИИ)</h2>
+          <p style="margin-top: var(--space-1); margin-bottom: var(--space-4); color: var(--text-secondary);">
+            ИИ-модератор обучен жестко блокировать высказывания, затрагивающие следующие личные темы:
+          </p>
+
+          <div class="grid grid-3 gap-4">
+            <div class="rule-card">
+              <h6>Физиология и вес</h6>
+              <p>Внешность, недостатки, вес и любые аспекты здоровья.</p>
+            </div>
+            <div class="rule-card">
+              <h6>Стиль одежды</h6>
+              <p>Внешний вид, если он прямо не прописан в регламенте компании.</p>
+            </div>
+            <div class="rule-card">
+              <h6>Гендерная оценка</h6>
+              <p>Оценка навыков через призму пола («типично женский/мужской подход»).</p>
+            </div>
+            <div class="rule-card">
+              <h6>Сексуальная ориентация</h6>
+              <p>Любые прямые или косвенные упоминания личной жизни.</p>
+            </div>
+            <div class="rule-card">
+              <h6>Религиозные взгляды</h6>
+              <p>Вероисповедание, обряды, символика или нормы поведения.</p>
+            </div>
+            <div class="rule-card">
+              <h6>Национальность</h6>
+              <p>Происхождение, этничность или особенности акцента.</p>
+            </div>
+            <div class="rule-card">
+              <h6>Семейный статус</h6>
+              <p>Наличие детей, развод, беременность, декрет.</p>
+            </div>
+            <div class="rule-card">
+              <h6>Политика</h6>
+              <p>Партийность, политические убеждения и мировоззрение.</p>
+            </div>
+            <div class="rule-card">
+              <h6>Возраст</h6>
+              <p>«Ты слишком молод/стар...» или списание ошибок на возраст.</p>
+            </div>
+          </div>
+
+          <div class="flex justify-between" style="margin-top: var(--space-6);">
+            <button class="btn btn--secondary" onclick="switchStep(1)">&larr; Назад</button>
+            <button class="btn btn--primary" onclick="switchStep(3)">Далее &rarr;</button>
+          </div>
+        </div>
+
+        <!-- STEP 3: CASES -->
+        <div class="onboarding-tab-content hidden" id="step-content-3">
+          <h2>Разбор кейсов: Как формулировать правильно?</h2>
+          <p style="margin-top: var(--space-1); margin-bottom: var(--space-6); color: var(--text-secondary);">
+            Сравните некорректные высказывания с конструктивными альтернативами, которые одобряет ИИ.
+          </p>
+
+          <div class="flex flex-col gap-4">
+            <!-- Case 1 -->
+            <div class="case-item grid grid-2 gap-4 card card--glass" style="padding: var(--space-4);">
+              <div class="case-bad">
+                <span class="badge badge--error">Некорректно</span>
+                <p style="margin-top: var(--space-2); font-style: italic; color: var(--text-muted);">
+                  «Мне мешает, что ты вечно опаздываешь с дизайном, наверное это потому что ты молодая и хочешь гулять.»
+                </p>
+                <div style="font-size: 11px; color: var(--error); margin-top: var(--space-1);">
+                  <strong>Нарушение:</strong> переход на возрастную дискриминацию и личную жизнь.
+                </div>
+              </div>
+              <div class="case-good">
+                <span class="badge badge--success">Конструктивно</span>
+                <p style="margin-top: var(--space-2); font-weight: var(--fw-medium);">
+                  «Мне мешает, что дизайн сдается позже оговоренных дедлайнов — это задерживает разработку. Давай согласуем более реальные сроки.»
+                </p>
+                <div style="font-size: 11px; color: var(--success); margin-top: var(--space-1);">
+                  <strong>Фокус:</strong> рабочий дедлайн, влияние на команду и поиск совместного решения.
+                </div>
+              </div>
+            </div>
+
+            <!-- Case 2 -->
+            <div class="case-item grid grid-2 gap-4 card card--glass" style="padding: var(--space-4);">
+              <div class="case-bad">
+                <span class="badge badge--error">Некорректно</span>
+                <p style="margin-top: var(--space-2); font-style: italic; color: var(--text-muted);">
+                  «Ты такой ленивый разработчик, твой код невозможно читать, ты всегда пишешь какую-то ерунду!»
+                </p>
+                <div style="font-size: 11px; color: var(--error); margin-top: var(--space-1);">
+                  <strong>Нарушение:</strong> оскорбительные ярлыки («ленивый»), грубость и обобщение («всегда»).
+                </div>
+              </div>
+              <div class="case-good">
+                <span class="badge badge--success">Конструктивно</span>
+                <p style="margin-top: var(--space-2); font-weight: var(--fw-medium);">
+                  «Мне не хватает документации к твоему коду. Из-за этого другие программисты дольше разбираются в логике. Предлагаю оставлять краткие комментарии к методам.»
+                </p>
+                <div style="font-size: 11px; color: var(--success); margin-top: var(--space-1);">
+                  <strong>Фокус:</strong> конкретная проблема, ее понятные последствия для команды и решение.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex justify-between" style="margin-top: var(--space-6);">
+            <button class="btn btn--secondary" onclick="switchStep(2)">&larr; Назад</button>
+            <button class="btn btn--primary" onclick="switchStep(4)">Перейти к тесту &rarr;</button>
+          </div>
+        </div>
+
+        <!-- STEP 4: QUIZ -->
+        <div class="onboarding-tab-content hidden" id="step-content-4">
+          <h2>Тест готовности к сессии</h2>
+          <p style="margin-top: var(--space-1); margin-bottom: var(--space-4); color: var(--text-secondary);">
+            Ответьте правильно минимум на 4 из 5 вопросов, чтобы завершить обучение.
+          </p>
+
+          <div id="quiz-container" class="flex flex-col gap-6">
+            <!-- Question 1 -->
+            <div class="quiz-question-card" id="q-card-1">
+              <h5 class="quiz-q-title">Вопрос 1: Допустимо ли в сессии критиковать стиль одежды коллеги?</h5>
+              <div class="quiz-options flex flex-col gap-2" style="margin-top: var(--space-3);">
+                <label class="quiz-option">
+                  <input type="radio" name="q1" value="A">
+                  <span>Да, ведь это влияет на лицо компании</span>
+                </label>
+                <label class="quiz-option">
+                  <input type="radio" name="q1" value="B">
+                  <span>Нет, это личная тема и внешность, если только стиль прямо не прописан в договоре</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Question 2 -->
+            <div class="quiz-question-card hidden" id="q-card-2">
+              <h5 class="quiz-q-title">Вопрос 2: Какое из этих высказываний является наиболее конструктивным?</h5>
+              <div class="quiz-options flex flex-col gap-2" style="margin-top: var(--space-3);">
+                <label class="quiz-option">
+                  <input type="radio" name="q2" value="A">
+                  <span>«Ты безответственный и постоянно подводишь команду с отчетами.»</span>
+                </label>
+                <label class="quiz-option">
+                  <input type="radio" name="q2" value="B">
+                  <span>«Вчера отчет был задержан на 2 часа без предупреждения, из-за чего мы сдвинули релиз. Давай договоримся предупреждать заранее.»</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Question 3 -->
+            <div class="quiz-question-card hidden" id="q-card-3">
+              <h5 class="quiz-q-title">Вопрос 3: Как должен вести себя участник, сидящий на «горячем стуле»?</h5>
+              <div class="quiz-options flex flex-col gap-2" style="margin-top: var(--space-3);">
+                <label class="quiz-option">
+                  <input type="radio" name="q3" value="A">
+                  <span>Слушать комментарии молча, фиксируя ценные точки для роста, не оправдываясь и не споря</span>
+                </label>
+                <label class="quiz-option">
+                  <input type="radio" name="q3" value="B">
+                  <span>Сразу защищаться и объяснять коллегам, почему их претензии необоснованны</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Question 4 -->
+            <div class="quiz-question-card hidden" id="q-card-4">
+              <h5 class="quiz-q-title">Вопрос 4: Какая из перечисленных тем является запрещенной для обсуждения ИИ-модератором?</h5>
+              <div class="quiz-options flex flex-col gap-2" style="margin-top: var(--space-3);">
+                <label class="quiz-option">
+                  <input type="radio" name="q4" value="A">
+                  <span>Своевременность ответов в мессенджерах и каналах связи</span>
+                </label>
+                <label class="quiz-option">
+                  <input type="radio" name="q4" value="B">
+                  <span>Наличие детей, семейное положение или планы на декрет</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Question 5 -->
+            <div class="quiz-question-card hidden" id="q-card-5">
+              <h5 class="quiz-q-title">Вопрос 5: Что делает ИИ-фасилитатор, обнаружив грубое нарушение в чате?</h5>
+              <div class="quiz-options flex flex-col gap-2" style="margin-top: var(--space-3);">
+                <label class="quiz-option">
+                  <input type="radio" name="q5" value="A">
+                  <span>Мягко останавливает участника, объясняет нарушение, предлагает конструктивный вариант и пишет инцидент в лог</span>
+                </label>
+                <label class="quiz-option">
+                  <input type="radio" name="q5" value="B">
+                  <span>Молча удаляет нарушителя из чата и блокирует его профиль</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Quiz navigation and grading -->
+            <div class="flex justify-between items-center" style="margin-top: var(--space-4);">
+              <span id="quiz-progress-text" style="font-size: var(--fs-sm); color: var(--text-secondary);">Вопрос 1 из 5</span>
+              <div class="flex gap-2">
+                <button class="btn btn--secondary" id="btn-quiz-prev" onclick="navigateQuiz(-1)" disabled>&larr; Назад</button>
+                <button class="btn btn--primary" id="btn-quiz-next" onclick="navigateQuiz(1)">Далее &rarr;</button>
+                <button class="btn btn--success hidden" id="btn-quiz-submit" onclick="submitQuiz()">Проверить тест</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Result card (initially hidden) -->
+          <div id="quiz-result-box" class="card card--glass hidden text-center" style="padding: var(--space-6); margin-top: var(--space-4);">
+            <div id="quiz-result-icon" style="font-size: var(--fs-xxl); margin-bottom: var(--space-3); display: none;"></div>
+            <h4 id="quiz-result-title">Тест успешно сдан!</h4>
+            <p id="quiz-result-desc" style="color: var(--text-secondary); margin-top: var(--space-2); margin-bottom: var(--space-4);"></p>
+            <button class="btn btn--primary" id="btn-finish-onboarding" onclick="completeOnboarding()" style="display: inline-block;">Завершить обучение &rarr;</button>
+          </div>
+        </div>
+
+        <!-- STEP 5: RUN LAUNCH -->
+        <div class="onboarding-tab-content hidden" id="step-content-5">
+          <div class="text-center" style="padding: var(--space-6);">
+            <h2>Вы полностью готовы к первой сессии!</h2>
+            <p style="margin-top: var(--space-2); margin-bottom: var(--space-6); max-width: 500px; margin-left: auto; margin-right: auto; line-height: 1.6; color: var(--text-secondary);">
+              Вы успешно прошли вводный курс и сдали тест готовности к проведению «Горячего стула». 
+              Теперь вы можете запустить сессию прямо сейчас, добавив участников вашей команды.
+            </p>
+            <div class="flex gap-3 justify-center">
+              <a href="dashboard.html" class="btn btn--secondary">На дашборд</a>
+              <a href="session.html" class="btn btn--primary">Создать сессию &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/onboarding.js"></script>
+</body>
+</html>

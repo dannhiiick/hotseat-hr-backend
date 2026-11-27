@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Аналитика команды — Горячий Стул</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/employees.css">
+  <!-- Load Chart.js CDN for team overview charts -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <!-- Dynamic Header loaded via JS -->
+  <div id="nav-container"></div>
+
+  <div class="app-layout">
+    <!-- Dynamic Sidebar loaded via JS -->
+    <div id="sidebar-container"></div>
+
+    <main class="main-content">
+      <div class="page-header" style="margin-bottom: var(--space-8);">
+        <h1 class="page-header__title">Аналитика команды</h1>
+        <p class="page-header__subtitle">Сводный анализ взаимодействия, тепловая карта отзывов и сильные стороны вашей команды.</p>
+      </div>
+
+      <!-- Employee Selector Card -->
+      <div class="card flex justify-between items-center" style="margin-bottom: var(--space-6); padding: var(--space-4); display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); flex-wrap: wrap;">
+        <div>
+          <h5 style="margin: 0; color: var(--text-primary);">Детальная аналитика сотрудника</h5>
+          <p style="margin: 4px 0 0; font-size: var(--fs-xs); color: var(--text-secondary);">
+            Выберите сотрудника, чтобы просмотреть его индивидуальную статистику, карту компетенций, динамику оценок и рекомендации ИИ прямо в аналитике.
+          </p>
+        </div>
+        <div>
+          <select id="employee-selector" class="form-select" style="min-width: 240px; padding: var(--space-2) var(--space-3); border-radius: var(--border-radius-md); background: var(--bg-secondary); color: var(--text-primary); border: 1px solid var(--border);">
+            <option value="">Выберите сотрудника...</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Selected Employee Analytics -->
+      <div class="card employee-analytics-empty" id="employee-analytics-empty" style="margin-bottom: var(--space-6);">
+        <h5 style="margin: 0;">Персональная аналитика</h5>
+        <p style="margin-top: var(--space-2); font-size: var(--fs-sm);">
+          Выберите человека выше, чтобы увидеть его статистику, задачи, коммуникации и персональные рекомендации.
+        </p>
+      </div>
+
+      <div class="card employee-analytics-panel" id="selected-employee-analytics" style="display: none; margin-bottom: var(--space-8);">
+        <div class="employee-analytics-header">
+          <div class="flex items-center gap-4" style="min-width: 0;">
+            <div id="selected-employee-avatar"></div>
+            <div class="truncate">
+              <h4 id="selected-employee-name" class="truncate" style="margin: 0;">Сотрудник</h4>
+              <p id="selected-employee-role" class="truncate" style="margin: 4px 0 0; font-size: var(--fs-sm); color: var(--text-tertiary);">Должность</p>
+            </div>
+          </div>
+          <div class="employee-analytics-actions">
+            <div class="score-badge" id="selected-employee-score" style="margin: 0;">0.5</div>
+            <a href="employee-profile.html" class="btn btn--secondary btn--sm" id="selected-employee-profile-link">Полный профиль</a>
+          </div>
+        </div>
+
+        <div class="employee-detail-metrics" id="selected-employee-metrics"></div>
+
+        <div class="grid grid-2 gap-6 employee-detail-grid" style="margin-top: var(--space-6);">
+          <div class="employee-analytics-block">
+            <div class="flex justify-between items-center">
+              <h5 style="margin: 0;">Карта компетенций</h5>
+              <span class="badge badge--neutral" id="selected-employee-confidence">0 сигналов</span>
+            </div>
+            <div class="divider" style="margin: var(--space-4) 0;"></div>
+            <div class="employee-chart-box">
+              <canvas id="selected-employee-radar-chart"></canvas>
+            </div>
+          </div>
+
+          <div class="employee-analytics-block">
+            <h5 style="margin: 0;">Сильные стороны и зоны роста</h5>
+            <div class="divider" style="margin: var(--space-4) 0;"></div>
+            <div class="flex flex-col gap-4">
+              <div>
+                <div class="employee-section-label employee-section-label--success">Сильные стороны</div>
+                <div class="tags-list" id="selected-employee-strengths"></div>
+              </div>
+              <div>
+                <div class="employee-section-label employee-section-label--warning">Зоны роста</div>
+                <div class="tags-list" id="selected-employee-growth"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-2 gap-6 employee-detail-grid" style="margin-top: var(--space-6);">
+          <div class="employee-analytics-block">
+            <h5 style="margin: 0;">Динамика оценок</h5>
+            <div class="divider" style="margin: var(--space-4) 0;"></div>
+            <div class="employee-chart-box employee-chart-box--short">
+              <canvas id="selected-employee-trend-chart"></canvas>
+            </div>
+          </div>
+
+          <div class="employee-analytics-block">
+            <h5 style="margin: 0;">Рекомендации</h5>
+            <div class="divider" style="margin: var(--space-4) 0;"></div>
+            <div class="employee-recommendations" id="selected-employee-recommendations"></div>
+          </div>
+        </div>
+
+        <div class="grid grid-2 gap-6 employee-detail-grid" style="margin-top: var(--space-6);">
+          <div class="employee-analytics-block">
+            <div class="flex justify-between items-center">
+              <h5 style="margin: 0;">Задачи сотрудника</h5>
+              <span class="badge badge--neutral" id="selected-employee-tasks-count">0</span>
+            </div>
+            <div class="divider" style="margin: var(--space-4) 0;"></div>
+            <div class="feedback-list" id="selected-employee-tasks"></div>
+          </div>
+
+          <div class="employee-analytics-block">
+            <div class="flex justify-between items-center">
+              <h5 style="margin: 0;">Коммуникации и отзывы</h5>
+              <span class="badge badge--neutral" id="selected-employee-signals-count">0</span>
+            </div>
+            <div class="divider" style="margin: var(--space-4) 0;"></div>
+            <div class="feedback-list" id="selected-employee-signals"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats Grid -->
+      <div class="analytics-summary-grid" style="margin-bottom: var(--space-6);">
+        <div class="stat-card">
+          <div class="stat-card__label">Сессий проведено</div>
+          <div class="stat-card__value" id="team-sessions-count">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card__label">Сотрудников в базе</div>
+          <div class="stat-card__value" id="team-employees-count">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card__label">Плотность связей</div>
+          <div class="stat-card__value" id="team-density">0%</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card__label">Индекс коммуникации</div>
+          <div class="stat-card__value" id="team-comm-index">0.0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card__label">Сообщений проанализировано</div>
+          <div class="stat-card__value" id="team-communications-count">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card__label">Задач учтено</div>
+          <div class="stat-card__value" id="team-tasks-count">0</div>
+        </div>
+      </div>
+
+      <!-- Per Employee Statistics -->
+      <div class="card" style="margin-bottom: var(--space-8);">
+        <div class="flex justify-between items-center" style="gap: var(--space-4); flex-wrap: wrap;">
+          <div>
+            <h5 style="margin: 0;">Статистика по сотрудникам</h5>
+            <p style="margin: 4px 0 0; font-size: var(--fs-xs); color: var(--text-secondary);">
+              Быстрый срез по каждому человеку: баллы, активность, задачи и главная рекомендация.
+            </p>
+          </div>
+          <span class="badge badge--neutral" id="people-stats-count">0 сотрудников</span>
+        </div>
+        <div class="divider" style="margin: var(--space-5) 0;"></div>
+        <div class="people-stats-grid" id="people-stats-grid">
+          <div class="skeleton" style="height: 120px;"></div>
+        </div>
+      </div>
+
+      <!-- Competency Scores Overview -->
+      <div class="grid grid-2 gap-8" style="margin-bottom: var(--space-8);">
+        <!-- Team averages radar chart -->
+        <div class="card flex flex-col gap-4">
+          <h5 style="margin: 0;">Командный профиль компетенций</h5>
+          <div class="divider" style="margin: 0;"></div>
+          <div style="height: 280px; width: 100%;">
+            <canvas id="team-radar-chart"></canvas>
+          </div>
+        </div>
+
+        <!-- Strengths / Growth areas list -->
+        <div class="card flex flex-col gap-5">
+          <h5 style="margin: 0;">Ключевые паттерны команды</h5>
+          <div class="divider" style="margin: 0;"></div>
+          
+          <div class="flex flex-col gap-4" style="flex: 1;">
+            <div>
+              <div style="color: var(--success); font-weight: var(--fw-semibold); font-size: var(--fs-xs); text-transform: uppercase; margin-bottom: var(--space-2);">Частые сильные стороны:</div>
+              <div class="tags-list" id="team-strengths-tags">
+                <!-- Rendered dynamically -->
+              </div>
+            </div>
+            
+            <div class="divider" style="margin: var(--space-2) 0;"></div>
+            
+            <div>
+              <div style="color: var(--warning); font-weight: var(--fw-semibold); font-size: var(--fs-xs); text-transform: uppercase; margin-bottom: var(--space-2);">Частые зоны роста:</div>
+              <div class="tags-list" id="team-growth-tags">
+                <!-- Rendered dynamically -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent AI Signals -->
+      <div class="grid grid-2 gap-8" style="margin-bottom: var(--space-8);">
+        <div class="card flex flex-col gap-4">
+          <div class="flex justify-between items-center">
+            <h5 style="margin: 0;">Последние сообщения</h5>
+            <span class="badge badge--neutral" id="recent-communications-count">0</span>
+          </div>
+          <div class="divider" style="margin: 0;"></div>
+          <div class="feedback-list" id="recent-communications-list">
+            <div class="skeleton" style="height: 70px;"></div>
+          </div>
+        </div>
+
+        <div class="card flex flex-col gap-4">
+          <div class="flex justify-between items-center">
+            <h5 style="margin: 0;">Найденные задачи</h5>
+            <span class="badge badge--neutral" id="recent-tasks-count">0</span>
+          </div>
+          <div class="divider" style="margin: 0;"></div>
+          <div class="feedback-list" id="recent-tasks-list">
+            <div class="skeleton" style="height: 70px;"></div>
+          </div>
+        </div>
+      </div>
+      <!-- Heatmap Section -->
+      <div class="card">
+        <h5 style="margin-bottom: 2px;">Тепловая карта обратной связи</h5>
+        <p style="margin: 4px 0 0; font-size: var(--fs-xs); color: var(--text-secondary); line-height: 1.4; margin-bottom: var(--space-5);">
+          Показывает частоту обмена отзывами между сотрудниками. Помогает выявить изолированных участников или конфликтующие связки. Строки — отправители фидбека, колонки — получатели.
+        </p>
+        <div class="divider" style="margin: 0 0 var(--space-5);"></div>
+
+        <div class="heatmap-container">
+          <table class="heatmap-table" id="team-heatmap-table">
+            <!-- Rendered dynamically -->
+          </table>
+        </div>
+
+        <!-- Heatmap Legend -->
+        <div class="flex gap-4 items-center justify-end" style="margin-top: var(--space-4); font-size: 10px; color: var(--text-tertiary);">
+          <span>Легенда (кол-во отзывов):</span>
+          <span style="display: inline-flex; align-items: center; gap: 4px;"><span style="width: 12px; height: 12px; border: 1px solid var(--border); display: inline-block;"></span> 0</span>
+          <span style="display: inline-flex; align-items: center; gap: 4px;"><span style="width: 12px; height: 12px; background: rgba(255, 255, 255, 0.08); border: 1px solid var(--border); display: inline-block;"></span> 1</span>
+          <span style="display: inline-flex; align-items: center; gap: 4px;"><span style="width: 12px; height: 12px; background: rgba(255, 255, 255, 0.18); border: 1px solid var(--border-hover); display: inline-block;"></span> 2-3</span>
+          <span style="display: inline-flex; align-items: center; gap: 4px;"><span style="width: 12px; height: 12px; background: rgba(255, 255, 255, 0.35); border: 1px solid var(--border-focus); display: inline-block;"></span> 4+</span>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/team-analytics.js"></script>
+</body>
+</html>

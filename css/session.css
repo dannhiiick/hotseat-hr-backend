@@ -1,0 +1,198 @@
+/* ============================================
+   SESSION.CSS — Стили для ведения сессии
+   ============================================ */
+
+.participants-list-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-height: 250px;
+  overflow-y: auto;
+  margin-top: var(--space-4);
+  border: 1px solid var(--border);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--bg-input);
+}
+
+.part-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-2) var(--space-3);
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.part-item__info {
+  display: flex;
+  flex-direction: column;
+}
+
+.part-item__name {
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-sm);
+}
+
+.part-item__role {
+  font-size: var(--fs-xs);
+  color: var(--text-tertiary);
+}
+
+/* Active session grid */
+.active-grid {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: var(--space-8);
+  align-items: start;
+}
+
+.active-main {
+  min-width: 0; /* Prevents overflow inside flex/grid */
+}
+
+.active-header {
+  padding: var(--space-4) var(--space-6);
+}
+
+.hotseat-card {
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.hotseat-label {
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--ls-wider);
+  color: var(--warning);
+  margin-bottom: var(--space-4);
+}
+
+.timer-section {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4);
+}
+
+/* Active Queue & logs */
+.queue-list-wrapper,
+.incident-log-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-height: 350px;
+  overflow-y: auto;
+}
+
+.queue-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  transition: all var(--duration-fast) var(--ease-out);
+}
+
+.queue-item--active {
+  border-color: var(--warning);
+  background: var(--warning-bg);
+}
+
+.queue-item--done {
+  opacity: 0.5;
+}
+
+.queue-item__num {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  width: 20px;
+}
+
+.queue-item__name {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  flex: 1;
+}
+
+.incident-item {
+  padding: var(--space-3);
+  background: var(--error-bg);
+  border: 1px solid var(--error-border);
+  border-radius: var(--radius-md);
+  font-size: var(--fs-xs);
+  line-height: var(--lh-snug);
+}
+
+.incident-item__type {
+  font-weight: var(--fw-bold);
+  color: var(--error);
+  text-transform: uppercase;
+  margin-bottom: var(--space-1);
+}
+
+.incident-item__text {
+  color: var(--text-primary);
+  font-style: italic;
+  margin-bottom: var(--space-2);
+}
+
+.incident-item__correction {
+  color: var(--text-secondary);
+}
+
+/* AI Alerts */
+.ai-alert {
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  margin-top: var(--space-3);
+  animation: fade-down var(--duration-normal) var(--ease-out);
+}
+
+.ai-alert--success {
+  background: var(--success-bg);
+  border-color: var(--success-border);
+  color: var(--text-primary);
+}
+
+.ai-alert--warning {
+  background: var(--warning-bg);
+  border-color: var(--warning-border);
+  color: var(--text-primary);
+}
+
+.ai-alert--error {
+  background: var(--error-bg);
+  border-color: var(--error-border);
+  color: var(--text-primary);
+}
+
+.ai-alert__title {
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-sm);
+  margin-bottom: var(--space-1);
+}
+
+.ai-alert__desc {
+  font-size: var(--fs-sm);
+  color: var(--text-secondary);
+  line-height: var(--lh-normal);
+}
+
+.ai-alert__suggestion {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-2) var(--space-3);
+  margin-top: var(--space-3);
+}
+
+@media (max-width: 1024px) {
+  .active-grid {
+    grid-template-columns: 1fr;
+  }
+}

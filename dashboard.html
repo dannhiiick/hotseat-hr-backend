@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Панель управления — Горячий Стул</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+  <!-- Dynamic Header loaded via JS -->
+  <div id="nav-container"></div>
+
+  <div class="app-layout">
+    <!-- Dynamic Sidebar loaded via JS -->
+    <div id="sidebar-container"></div>
+
+    <main class="main-content">
+      <div class="page-header flex justify-between items-center">
+        <div>
+          <h1 class="page-header__title">Обзор работы</h1>
+          <p class="page-header__subtitle">Здесь собрана статистика вашей команды и проведённых сессий.</p>
+        </div>
+        <div class="flex gap-3">
+          <a href="session.html" class="btn btn--primary">
+            <span>+</span> Начать сессию
+          </a>
+        </div>
+      </div>
+
+      <!-- Onboarding Warning Banner -->
+      <div id="onboarding-banner" class="card card--glass hidden" style="margin-bottom: var(--space-6); padding: var(--space-4);">
+        <div class="flex justify-between items-center" style="flex-wrap: wrap; gap: var(--space-3);">
+          <div>
+            <h5 style="margin: 0; color: var(--text-primary);">Пройдите вводный курс по «Горячему стулу»</h5>
+            <p style="margin: 4px 0 0; font-size: var(--fs-sm); color: var(--text-secondary);">
+              Перед проведением первой сессии рекомендуется пройти короткое интерактивное обучение правилам и тест готовности.
+            </p>
+          </div>
+          <a href="onboarding.html" class="btn btn--secondary btn--sm">Пройти обучение</a>
+        </div>
+      </div>
+
+      <!-- Stats Grid -->
+      <div class="stats-grid" style="margin-bottom: var(--space-8);">
+        <div class="stat-card">
+          <div class="stat-card__label">Сессии</div>
+          <div class="stat-card__value" id="stat-sessions">0</div>
+          <div class="stat-card__change stat-card__change--up">Активно развивается</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card__label">Зарегистрированные номера</div>
+          <div class="stat-card__value" id="stat-numbers">0</div>
+          <div class="stat-card__change stat-card__change--up" id="stat-active-num">0 активных</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card__label">Зафиксированные инциденты</div>
+          <div class="stat-card__value" id="stat-incidents">0</div>
+          <div class="stat-card__change stat-card__change--down">Снижение нарушений</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card__label">Коммуникации / задачи</div>
+          <div class="stat-card__value" id="stat-communications">0</div>
+          <div class="stat-card__change stat-card__change--up" id="stat-tasks">0 задач учтено</div>
+        </div>
+      </div>
+
+      <div class="grid grid-2 gap-8">
+        <!-- Sessions List -->
+        <div class="card flex flex-col gap-4">
+          <div class="flex justify-between items-center">
+            <h5 style="margin: 0;">История сессий</h5>
+            <span class="badge badge--neutral" id="sessions-count">0 всего</span>
+          </div>
+          <div class="divider" style="margin: var(--space-2) 0;"></div>
+          <div id="sessions-list" class="sessions-list-wrapper">
+            <!-- Loaded dynamically via JS -->
+            <div class="skeleton" style="height: 60px; margin-bottom: 10px;"></div>
+            <div class="skeleton" style="height: 60px;"></div>
+          </div>
+        </div>
+
+        <!-- Phone Numbers overview -->
+        <div class="card flex flex-col gap-4">
+          <div class="flex justify-between items-center">
+            <h5 style="margin: 0;">Подключения мессенджеров</h5>
+            <a href="numbers.html" class="btn btn--secondary btn--sm">Управлять</a>
+          </div>
+          <div class="divider" style="margin: var(--space-2) 0;"></div>
+          <div id="numbers-list" class="numbers-list-wrapper">
+            <!-- Loaded dynamically via JS -->
+            <div class="skeleton" style="height: 50px; margin-bottom: 10px;"></div>
+            <div class="skeleton" style="height: 50px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Employee Tasks Board Card -->
+      <div class="card" style="margin-top: var(--space-8);">
+        <div class="flex justify-between items-center" style="margin-bottom: var(--space-4);">
+          <div>
+            <h5 style="margin: 0;">Обнаруженные задачи из переписок</h5>
+            <p style="margin: 4px 0 0; font-size: var(--fs-sm); color: var(--text-secondary);">
+              Здесь отображаются все задачи, автоматически распознанные ИИ в чатах. Вы можете подтвердить их выполнение.
+            </p>
+          </div>
+          <span class="badge badge--neutral" id="dashboard-tasks-count">0 задач всего</span>
+        </div>
+        <div class="divider" style="margin: var(--space-2) 0 var(--space-4);"></div>
+        <div id="dashboard-tasks-list" class="flex flex-col gap-3">
+          <div class="skeleton" style="height: 50px;"></div>
+        </div>
+      </div>
+
+      <!-- Company Profile Section -->
+      <div class="card" style="margin-top: var(--space-8);">
+        <div class="flex justify-between items-center" style="margin-bottom: var(--space-4);">
+          <div>
+            <h5 style="margin: 0;">Профиль компании</h5>
+            <p style="margin: 4px 0 0; font-size: var(--fs-sm); color: var(--text-secondary);">
+              ИИ будет использовать эту информацию при ответах в мессенджерах
+            </p>
+          </div>
+          <button class="btn btn--primary btn--sm" onclick="saveCompanyProfile()">Сохранить</button>
+        </div>
+        <div class="divider" style="margin: var(--space-2) 0 var(--space-4);"></div>
+
+        <!-- Company Selection Controls -->
+        <div class="flex gap-4 items-end" style="margin-bottom: var(--space-6); max-width: 600px; flex-wrap: wrap;">
+          <div class="form-group" style="flex: 1; min-width: 250px;">
+            <label class="form-label">Выбрать компанию</label>
+            <select class="form-input" id="company-select" onchange="onCompanySelectChange()">
+              <!-- Options loaded dynamically -->
+            </select>
+          </div>
+          <button class="btn btn--secondary" onclick="createNewCompanyProfile()" style="height: 42px;">+ Новая компания</button>
+          <button class="btn btn--danger" id="delete-company-btn" onclick="deleteCurrentCompanyProfile()" style="height: 42px; display: none;">Удалить</button>
+        </div>
+
+        <div class="grid grid-2 gap-4">
+          <div class="form-group">
+            <label class="form-label">Название компании</label>
+            <input type="text" class="form-input" id="company-name" placeholder="Например: TechCorp Kazakhstan">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Отрасль</label>
+            <input type="text" class="form-input" id="company-industry" placeholder="Например: IT / Финтех / Ритейл">
+          </div>
+        </div>
+        <div class="form-group" style="margin-top: var(--space-3);">
+          <label class="form-label">Описание компании</label>
+          <textarea class="form-input" id="company-description" rows="3" placeholder="Чем занимается компания, основные направления, размер команды..."></textarea>
+        </div>
+        <div class="form-group" style="margin-top: var(--space-3);">
+          <label class="form-label">Ценности и культура</label>
+          <textarea class="form-input" id="company-values" rows="2" placeholder="Например: Открытость, инновации, командная работа, забота о сотрудниках..."></textarea>
+        </div>
+        <div id="company-status" style="margin-top: var(--space-3); font-size: var(--fs-sm); color: var(--text-secondary);"></div>
+      </div>
+
+      <!-- Employee Management Section -->
+      <div class="card" style="margin-top: var(--space-8);">
+        <div class="flex justify-between items-center" style="margin-bottom: var(--space-4);">
+          <div>
+            <h5 style="margin: 0;">Сотрудники компании</h5>
+            <p style="margin: 4px 0 0; font-size: var(--fs-sm); color: var(--text-secondary);">
+              Добавьте сотрудников для привязки к мессенджерам и сессиям обратной связи
+            </p>
+          </div>
+          <span class="badge badge--neutral" id="employees-count">0 сотрудников</span>
+        </div>
+        <div class="divider" style="margin: var(--space-2) 0 var(--space-4);"></div>
+
+        <!-- Add Employee Form -->
+        <form id="form-add-employee" class="grid grid-2 gap-4" style="margin-bottom: var(--space-6);">
+          <div class="form-group">
+            <label class="form-label">Имя сотрудника *</label>
+            <input type="text" class="form-input" id="emp-name" placeholder="Например: Анна Сидорова" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Должность *</label>
+            <input type="text" class="form-input" id="emp-role" placeholder="Например: Дизайнер" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Телефон (WhatsApp)</label>
+            <input type="text" class="form-input" id="emp-phone" placeholder="+7 701 123 4567">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Telegram username</label>
+            <input type="text" class="form-input" id="emp-telegram" placeholder="@username">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-input" id="emp-email" placeholder="anna@company.com">
+          </div>
+          <div class="form-group flex items-end">
+            <button type="submit" class="btn btn--primary w-full">Добавить сотрудника</button>
+          </div>
+        </form>
+
+        <!-- Employees List -->
+        <div id="employees-list" class="flex flex-col gap-3">
+          <div class="skeleton" style="height: 50px;"></div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

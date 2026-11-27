@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Итоговый отчет — Горячий Стул</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/report.css">
+</head>
+<body>
+
+  <!-- Dynamic Header loaded via JS -->
+  <div id="nav-container"></div>
+
+  <div class="app-layout">
+    <!-- Dynamic Sidebar loaded via JS -->
+    <div id="sidebar-container"></div>
+
+    <main class="main-content">
+      <div class="page-header flex justify-between items-center no-print">
+        <div>
+          <h1 class="page-header__title">Итоговый отчет ИИ</h1>
+          <p class="page-header__subtitle" id="report-subtitle">Анализ сессии обратной связи и рекомендации по развитию.</p>
+        </div>
+        <div class="flex gap-3">
+          <button class="btn btn--secondary" onclick="window.print()">
+            Распечатать / Сохранить в PDF
+          </button>
+          <a href="dashboard.html" class="btn btn--primary">
+            Вернуться в Дашборд
+          </a>
+        </div>
+      </div>
+
+      <!-- Report Card Document -->
+      <div class="card card--elevated report-document" id="report-document-body">
+        
+        <!-- Header / Meta -->
+        <div class="report-doc-header text-center">
+          <div class="report-badge-print">ОТЧЕТ ИИ-HR ФАСИЛИТАТОРА</div>
+          <h2 id="doc-title" style="margin-top: var(--space-4); margin-bottom: var(--space-2);">Название сессии</h2>
+          <div class="report-meta flex justify-center gap-6" style="color: var(--text-secondary); font-size: var(--fs-sm);">
+            <span id="doc-date">Дата: —</span>
+            <span id="doc-duration">Длительность: —</span>
+            <span id="doc-participants">Участников: —</span>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- AI General Summary -->
+        <div class="report-section">
+          <h3>Общий вывод ИИ-агента</h3>
+          <div class="card card--glass ai-summary-box" id="ai-summary-text" style="margin-top: var(--space-3); line-height: 1.6;">
+            <!-- Rendered dynamically -->
+            Генерация общего заключения...
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Participants profiles (Strengths & Growth Areas) -->
+        <div class="report-section">
+          <h3>Карта «Силы и зон роста» участников</h3>
+          <div class="flex flex-col gap-6" id="participants-profiles" style="margin-top: var(--space-4);">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Incident logs -->
+        <div class="report-section">
+          <h3 style="color: var(--error);">Зафиксированные нарушения</h3>
+          <div class="table-wrapper" style="margin-top: var(--space-4);">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Тип нарушения</th>
+                  <th>Кто нарушил</th>
+                  <th>Сырое высказывание</th>
+                  <th>Рекомендация ИИ</th>
+                </tr>
+              </thead>
+              <tbody id="incidents-table-body">
+                <!-- Rendered dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/ai-agent.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/report.js"></script>
+</body>
+</html>

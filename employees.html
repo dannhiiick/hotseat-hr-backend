@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Сотрудники — Горячий Стул</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/employees.css">
+</head>
+<body>
+
+  <!-- Dynamic Header loaded via JS -->
+  <div id="nav-container"></div>
+
+  <div class="app-layout">
+    <!-- Dynamic Sidebar loaded via JS -->
+    <div id="sidebar-container"></div>
+
+    <main class="main-content">
+      <div class="page-header flex justify-between items-center">
+        <div>
+          <h1 class="page-header__title">Сотрудники</h1>
+          <p class="page-header__subtitle">Управляйте учетными записями сотрудников вашей компании и просматривайте их оценки.</p>
+        </div>
+        <button class="btn btn--primary" onclick="App.openModal('modal-add-employee')">
+          <span>+</span> Добавить сотрудника
+        </button>
+      </div>
+
+      <!-- Search & Filters -->
+      <div class="card flex justify-between items-center gap-4" style="margin-bottom: var(--space-6); padding: var(--space-4);">
+        <div class="form-group" style="flex: 1; margin: 0;">
+          <input type="text" id="employee-search" class="form-input" placeholder="Поиск по имени или должности...">
+        </div>
+        <span class="badge badge--neutral" id="employees-count-badge">0 сотрудников</span>
+      </div>
+
+      <!-- Employees Grid -->
+      <div class="employee-grid" id="employees-grid-container">
+        <!-- Loaded dynamically via JS -->
+        <div class="skeleton" style="height: 180px;"></div>
+        <div class="skeleton" style="height: 180px;"></div>
+        <div class="skeleton" style="height: 180px;"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Add Employee Modal -->
+  <div id="modal-add-employee" class="modal-overlay">
+    <div class="modal" style="max-width: 480px;">
+      <div class="modal__header">
+        <h3 class="modal__title">Добавить сотрудника</h3>
+        <button class="modal__close">x</button>
+      </div>
+      <form id="employees-modal-form" class="flex flex-col gap-4" style="margin: var(--space-4) 0;">
+        <div class="form-group">
+          <label class="form-label" for="emp-modal-name">Имя сотрудника *</label>
+          <input type="text" id="emp-modal-name" class="form-input" placeholder="Константин Константинов" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="emp-modal-role">Должность *</label>
+          <input type="text" id="emp-modal-role" class="form-input" placeholder="Например: Разработчик" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="emp-modal-phone">Телефон (WhatsApp)</label>
+          <input type="text" id="emp-modal-phone" class="form-input" placeholder="+7 701 123 4567">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="emp-modal-telegram">Telegram username</label>
+          <input type="text" id="emp-modal-telegram" class="form-input" placeholder="@username">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="emp-modal-email">Email (для входа в кабинет)</label>
+          <input type="email" id="emp-modal-email" class="form-input" placeholder="name@company.com">
+        </div>
+        <div style="font-size: var(--fs-xs); color: var(--text-tertiary);">
+          * Новым сотрудникам будет автоматически создан аккаунт с паролем по умолчанию <code>123456</code>.
+        </div>
+      </form>
+      <div class="modal__footer">
+        <button class="btn btn--secondary" onclick="App.closeModal('modal-add-employee')">Отмена</button>
+        <button class="btn btn--primary" type="submit" form="employees-modal-form">Добавить</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/employees.js"></script>
+</body>
+</html>

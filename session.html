@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Сессия — Горячий Стул</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/session.css">
+</head>
+<body>
+
+  <!-- Dynamic Header loaded via JS -->
+  <div id="nav-container"></div>
+
+  <div class="app-layout">
+    <!-- Dynamic Sidebar loaded via JS -->
+    <div id="sidebar-container"></div>
+
+    <main class="main-content">
+      
+      <!-- STEP 1: SETUP SESSION -->
+      <div id="setup-view" class="session-view animate-fade-in">
+        <div class="page-header">
+          <h1 class="page-header__title">Создание новой сессии</h1>
+          <p class="page-header__subtitle">Задайте имя, настройте таймер и сформируйте список участников.</p>
+        </div>
+
+        <div class="grid grid-2 gap-8">
+          <div class="card flex flex-col gap-5">
+            <h5 style="margin: 0;">Параметры сессии</h5>
+            <div class="divider" style="margin: 0;"></div>
+            
+            <div class="form-group">
+              <label class="form-label" for="session-name">Название сессии</label>
+              <input type="text" id="session-name" class="form-input" value="Ретроспектива и обратная связь">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="session-timer">Таймер на высказывание (сек)</label>
+              <input type="number" id="session-timer" class="form-input" value="120" min="30" max="600">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Правила и фильтры ИИ</label>
+              <div class="card card--glass flex flex-col gap-2" style="padding: var(--space-4); border-color: var(--border-hover);">
+                <div style="font-size: var(--fs-xs); color: var(--text-secondary); line-height: 1.4;">
+                  Включен ИИ-контроль 9 запрещенных зон (дискриминация, физиология, возраст, семейное положение, религия и др.).
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card flex flex-col gap-5">
+            <div class="flex justify-between items-center">
+              <h5 style="margin: 0;">Участники</h5>
+              <span class="badge badge--neutral" id="participants-count">0 участников</span>
+            </div>
+            <div class="divider" style="margin: 0;"></div>
+
+            <!-- Add participant input -->
+            <form id="form-add-participant" class="flex gap-2">
+              <input type="text" id="part-name" class="form-input" placeholder="Имя сотрудника (напр. Анна С.)" required>
+              <input type="text" id="part-role" class="form-input" placeholder="Роль (напр. PM)" required style="max-width: 120px;">
+              <button type="submit" class="btn btn--secondary btn--sm">Добавить</button>
+            </form>
+
+            <!-- Participants list -->
+            <div id="participants-list" class="participants-list-wrapper">
+              <!-- Rendered via JS -->
+            </div>
+
+            <button class="btn btn--primary w-full" id="btn-start-session" style="margin-top: auto;">Начать сессию &rarr;</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 2: ACTIVE SESSION -->
+      <div id="active-view" class="session-view hidden">
+        <div class="active-grid">
+          <!-- Main workspace -->
+          <div class="active-main">
+            <!-- Header bar -->
+            <div class="card card--glass flex justify-between items-center active-header" style="margin-bottom: var(--space-6);">
+              <div>
+                <h3 id="active-session-title" style="margin-bottom: 2px;">Загрузка...</h3>
+                <span class="badge badge--success"><span class="badge-dot badge-dot--success badge-dot--pulse"></span>Сессия идет</span>
+              </div>
+              <div class="flex items-center gap-6">
+                <!-- Clock / Time -->
+                <div class="flex flex-col items-end">
+                  <span style="font-size: var(--fs-xs); color: var(--text-tertiary); text-transform: uppercase;">Общее время</span>
+                  <span id="session-total-time" style="font-family: var(--font-mono); font-size: var(--fs-lg); font-weight: var(--fw-bold);">00:00</span>
+                </div>
+                <button class="btn btn--danger btn--sm" id="btn-finish-session">Завершить</button>
+              </div>
+            </div>
+
+            <!-- Hot Seat Focus Card -->
+            <div class="card card--elevated text-center hotseat-card" style="margin-bottom: var(--space-6); padding: var(--space-8);">
+              <div class="hotseat-label">НА ГОРЯЧЕМ СТУЛЕ</div>
+              <div class="avatar avatar--xl mx-auto" id="hotseat-avatar" style="margin-bottom: var(--space-4); background: var(--accent); color: var(--bg-primary); border-color: var(--accent); box-shadow: var(--shadow-glow);">?</div>
+              <h2 id="hotseat-name">Имя Участника</h2>
+              <p id="hotseat-role" style="font-size: var(--fs-sm); color: var(--text-tertiary); margin-bottom: var(--space-6);">Роль сотрудника</p>
+              
+              <!-- Timer bar -->
+              <div class="timer-section mx-auto" style="max-width: 400px;">
+                <div class="flex justify-between items-center" style="margin-bottom: var(--space-2);">
+                  <span style="font-size: var(--fs-xs); color: var(--text-secondary); text-transform: uppercase;">Время для текущего спикера</span>
+                  <span id="speaker-timer" style="font-family: var(--font-mono); font-weight: var(--fw-bold);">02:00</span>
+                </div>
+                <div class="progress">
+                  <div class="progress__bar" id="speaker-progress" style="width: 100%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Form to write feedback/statement -->
+            <div class="card flex flex-col gap-4 feedback-entry-card">
+              <div class="flex justify-between items-center">
+                <div class="flex items-center gap-3">
+                  <div class="form-label" style="margin: 0;">Высказаться сейчас</div>
+                  <span id="speaker-indicator" class="badge badge--info">Говорит: Выберите</span>
+                </div>
+                <div class="flex gap-2">
+                  <button class="btn btn--ghost btn--sm" id="btn-tip-speaker">Подсказка спикеру</button>
+                </div>
+              </div>
+              <div class="divider" style="margin: 0;"></div>
+
+              <div class="flex gap-4 items-start">
+                <!-- Dropdowns for Speaker and Target -->
+                <div class="flex-col gap-2 flex" style="min-width: 180px;">
+                  <label class="form-label" style="font-size: 10px;">Кто говорит</label>
+                  <select class="form-select" id="select-speaker"></select>
+                </div>
+                <div class="flex-col gap-2 flex" style="flex: 1;">
+                  <label class="form-label" style="font-size: 10px;">Обратная связь (текст для ИИ-модерации)</label>
+                  <div style="display: flex; gap: var(--space-2); width: 100%; align-items: stretch;">
+                    <textarea class="form-input" id="feedback-text" placeholder="Напишите обратную связь или надиктуйте голосом. ИИ проверит корректность до отправки..." style="min-height: 80px; flex: 1; margin: 0;"></textarea>
+                    <button type="button" class="btn btn--secondary" id="btn-voice-input" title="Голосовой ввод" style="width: 80px; display: flex; align-items: center; justify-content: center; font-size: var(--fs-xs); padding: 0; flex-shrink: 0; height: auto;">
+                      ГОЛОС
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- AI Real-time validation warning slot -->
+              <div id="ai-alert-box" class="hidden">
+                <!-- Loaded dynamically via AI-Agent -->
+              </div>
+
+              <div class="flex justify-end gap-3" style="margin-top: var(--space-2);">
+                <button class="btn btn--secondary" id="btn-check-ai">Проверить ИИ</button>
+                <button class="btn btn--primary" id="btn-send-statement" disabled>Записать отзыв</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Sidebar for session status -->
+          <div class="active-sidebar flex flex-col gap-6">
+            <!-- Queue control -->
+            <div class="card flex flex-col gap-4">
+              <h5 style="margin: 0;">Очередь «Горячего стула»</h5>
+              <div class="divider" style="margin: 0;"></div>
+              <div id="queue-list" class="queue-list-wrapper">
+                <!-- Loaded via JS -->
+              </div>
+                <button class="btn btn--secondary btn--sm w-full" id="btn-next-seat">Следующий участник</button>
+            </div>
+
+            <!-- Incident list -->
+            <div class="card flex flex-col gap-4" style="flex: 1;">
+              <h5 style="margin: 0; color: var(--error);">Лог инцидентов ИИ</h5>
+              <div class="divider" style="margin: 0;"></div>
+              <div id="incident-log" class="incident-log-wrapper">
+                <!-- Loaded via JS -->
+                <div style="font-size: var(--fs-xs); color: var(--text-muted); text-align: center; padding: var(--space-6) 0;">Инцидентов не зафиксировано</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Coaching Tip Modal -->
+  <div id="modal-tip" class="modal-overlay">
+    <div class="modal" style="max-width: 460px;">
+      <div class="modal__header">
+        <h3 class="modal__title">Советы ИИ-Коуча</h3>
+        <button class="modal__close">x</button>
+      </div>
+      <div class="flex flex-col gap-4" style="margin: var(--space-4) 0;">
+        <div>
+          <div class="form-label" style="font-size: 10px; margin-bottom: var(--space-2);">Как давать фидбек (Спикеру)</div>
+          <ul id="tip-list-speaker" style="font-size: var(--fs-sm); color: var(--text-secondary); padding-left: var(--space-4); display: flex; flex-direction: column; gap: var(--space-2);"></ul>
+        </div>
+        <div class="divider" style="margin: var(--space-2) 0;"></div>
+        <div>
+          <div class="form-label" style="font-size: 10px; margin-bottom: var(--space-2);">Как принимать фидбек (Стулу)</div>
+          <ul id="tip-list-receiver" style="font-size: var(--fs-sm); color: var(--text-secondary); padding-left: var(--space-4); display: flex; flex-direction: column; gap: var(--space-2);"></ul>
+        </div>
+      </div>
+      <div class="modal__footer">
+        <button class="btn btn--primary" onclick="App.closeModal('modal-tip')">Понятно</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/ai-agent.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/session.js"></script>
+</body>
+</html>

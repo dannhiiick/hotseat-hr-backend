@@ -1,0 +1,186 @@
+/* ============================================
+   ONBOARDING.CSS — Стили для интерактивного обучения
+   ============================================ */
+
+.onboarding-card {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: var(--space-8);
+}
+
+.onboarding-steps {
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.step-btn {
+  background: none;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  cursor: pointer;
+  flex: 1;
+  min-width: 100px;
+  opacity: 0.5;
+  transition: all 250ms ease;
+  color: var(--text-secondary);
+}
+
+.step-btn:hover {
+  opacity: 0.8;
+  color: var(--text-primary);
+}
+
+.step-btn.active {
+  opacity: 1;
+  color: var(--accent);
+}
+
+.step-num {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--bg-hover);
+  border: 2px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-sm);
+  transition: all 250ms ease;
+}
+
+.step-btn.active .step-num {
+  background: var(--accent);
+  color: var(--bg-primary);
+  border-color: var(--accent);
+  box-shadow: 0 0 12px rgba(52, 152, 219, 0.4);
+}
+
+.step-text {
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.rule-card {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  text-align: center;
+  transition: all 250ms ease;
+}
+
+.rule-card:hover {
+  border-color: var(--border-hover);
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.rule-icon {
+  font-size: 24px;
+  display: block;
+  margin-bottom: var(--space-2);
+}
+
+.rule-card h6 {
+  margin: 0 0 var(--space-1) 0;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
+  color: var(--text-primary);
+}
+
+.rule-card p {
+  margin: 0;
+  font-size: var(--fs-xs);
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+/* Case comparison styles */
+.case-item {
+  transition: all 250ms ease;
+}
+
+.case-bad {
+  border-right: 1px solid var(--border-color);
+  padding-right: var(--space-4);
+}
+
+.case-good {
+  padding-left: var(--space-2);
+}
+
+@media (max-width: 768px) {
+  .case-bad {
+    border-right: none;
+    border-bottom: 1px solid var(--border-color);
+    padding-right: 0;
+    padding-bottom: var(--space-4);
+  }
+  .case-good {
+    padding-left: 0;
+  }
+}
+
+/* Quiz questions styles */
+.quiz-question-card {
+  animation: fadeIn 300ms ease;
+}
+
+.quiz-q-title {
+  margin: 0;
+  font-size: var(--fs-md);
+  line-height: 1.5;
+}
+
+.quiz-option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all 200ms ease;
+  user-select: none;
+}
+
+.quiz-option:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--border-hover);
+}
+
+.quiz-option input[type="radio"] {
+  margin: 0;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.quiz-option span {
+  font-size: var(--fs-sm);
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.quiz-option input[type="radio"]:checked + span {
+  color: var(--text-primary);
+  font-weight: var(--fw-semibold);
+}
+
+.quiz-option:has(input[type="radio"]:checked) {
+  border-color: var(--accent);
+  background: rgba(52, 152, 219, 0.05);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}

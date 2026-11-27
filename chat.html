@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Командный чат — Горячий Стул</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/chat.css">
+</head>
+<body>
+  <div id="nav-container"></div>
+
+  <div class="app-layout">
+    <div id="sidebar-container"></div>
+
+    <main class="main-content">
+      <div class="page-header flex justify-between items-center chat-page-header">
+        <div>
+          <h1 class="page-header__title">Командный чат</h1>
+          <p class="page-header__subtitle">Внутренняя переписка сотрудников с анализом качества коммуникации.</p>
+        </div>
+        <button class="btn btn--secondary" id="chat-refresh-btn">Обновить</button>
+      </div>
+
+      <div class="chat-shell">
+        <section class="chat-conversations" aria-label="Диалоги">
+          <div class="chat-panel-header">
+            <h5>Диалоги</h5>
+            <span class="badge badge--neutral" id="chat-conversations-count">0</span>
+          </div>
+          <div class="form-group chat-search-wrap">
+            <input type="text" id="conversation-search" class="form-input" placeholder="Поиск диалога...">
+          </div>
+          <div class="chat-conversation-list" id="conversation-list">
+            <div class="skeleton" style="height: 64px;"></div>
+            <div class="skeleton" style="height: 64px;"></div>
+          </div>
+        </section>
+
+        <section class="chat-workspace" aria-label="Переписка">
+          <div class="chat-thread-header">
+            <div class="chat-thread-title-wrap">
+              <div class="avatar avatar--sm" id="active-chat-avatar">ЧТ</div>
+              <div class="truncate">
+                <h5 id="active-chat-title">Выберите диалог</h5>
+                <div id="active-chat-subtitle" class="chat-thread-subtitle">История сообщений появится здесь</div>
+              </div>
+            </div>
+            <div class="chat-status-row" id="active-chat-status"></div>
+          </div>
+
+          <div class="chat-messages" id="messages-list">
+            <div class="chat-empty-state">
+              <div class="chat-empty-title">Диалог не выбран</div>
+              <div class="chat-empty-text">Выберите общий чат команды или личный диалог.</div>
+            </div>
+          </div>
+
+          <div class="chat-analysis-panel hidden" id="analysis-panel"></div>
+
+          <form class="chat-composer" id="chat-form">
+            <textarea class="form-input chat-input" id="chat-message-input" rows="3" placeholder="Напишите сообщение коллегам..." required></textarea>
+            <div class="chat-composer-actions">
+              <span class="chat-composer-hint" id="chat-composer-hint">ИИ проверит сообщение перед доставкой.</span>
+              <button type="submit" class="btn btn--primary" id="chat-send-btn">Отправить</button>
+            </div>
+          </form>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/chat.js"></script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+/* ============================================
+   REPORT.CSS — Стили для итогового отчета
+   ============================================ */
+
+.report-document {
+  max-width: 900px;
+  margin: 0 auto;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  padding: var(--space-10);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-xl);
+}
+
+.report-doc-header {
+  margin-bottom: var(--space-8);
+}
+
+.report-badge-print {
+  display: inline-block;
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--ls-wider);
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+}
+
+.ai-summary-box {
+  padding: var(--space-5);
+  border-left: 3px solid var(--accent);
+}
+
+.profile-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+}
+
+.profile-card__header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.profile-card__name {
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-semibold);
+}
+
+.profile-card__role {
+  font-size: var(--fs-xs);
+  color: var(--text-tertiary);
+}
+
+.profile-blocks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-6);
+}
+
+.profile-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.profile-block h6 {
+  font-size: var(--fs-xs);
+  text-transform: uppercase;
+  letter-spacing: var(--ls-wide);
+  margin-bottom: var(--space-1);
+}
+
+.profile-block--strengths h6 { color: var(--success); }
+.profile-block--growth h6 { color: var(--warning); }
+
+.profile-block ul {
+  padding-left: var(--space-4);
+  font-size: var(--fs-sm);
+  color: var(--text-secondary);
+  line-height: var(--lh-relaxed);
+}
+
+/* Print Overrides */
+@media print {
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  
+  .no-print,
+  .nav,
+  .sidebar {
+    display: none !important;
+  }
+
+  .main-content {
+    margin-left: 0 !important;
+    padding: 0 !important;
+  }
+
+  .app-layout {
+    padding-top: 0 !important;
+  }
+
+  .report-document {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  .card,
+  .profile-card {
+    background: #fff !important;
+    border: 1px solid #ccc !important;
+    color: #000 !important;
+    page-break-inside: avoid;
+  }
+
+  p, li, span, td, th {
+    color: #333 !important;
+  }
+  
+  .ai-summary-box {
+    border-left: 3px solid #000 !important;
+  }
+}

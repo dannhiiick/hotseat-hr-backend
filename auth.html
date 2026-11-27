@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Авторизация — Горячий Стул</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body class="auth-body">
+
+  <div class="auth-wrapper">
+    <div class="auth-header text-center">
+      <a href="index.html" class="nav__logo justify-center" style="margin-bottom: var(--space-4);">
+        <div class="nav__logo-icon">ГС</div>
+        <span style="font-size: var(--fs-xl);">Горячий Стул</span>
+      </a>
+      <p id="auth-subtitle">Войдите в систему для управления сессиями</p>
+    </div>
+
+    <div class="card card--glass auth-card">
+      <!-- Tabs to switch between login and register -->
+      <div class="auth-tabs">
+        <button id="tab-login" class="auth-tab active">Вход</button>
+        <button id="tab-register" class="auth-tab">Регистрация</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="form-login" class="auth-form">
+        <div class="form-group">
+          <label class="form-label" for="login-email">Email</label>
+          <input type="email" id="login-email" class="form-input" required placeholder="name@company.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="login-password">Пароль</label>
+          <input type="password" id="login-password" class="form-input" required placeholder="••••••••">
+        </div>
+        <div class="form-group flex items-center gap-2" style="margin-top: var(--space-2); margin-bottom: var(--space-2);">
+          <input type="checkbox" id="login-remember" style="margin-top: 2px; width: auto; height: auto;">
+          <label for="login-remember" style="font-size: var(--fs-sm); color: var(--text-secondary); cursor: pointer; user-select: none;">
+            Запомнить меня
+          </label>
+        </div>
+        <button type="submit" class="btn btn--primary w-full" style="margin-top: var(--space-4);">Войти в личный кабинет</button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="form-register" class="auth-form hidden">
+        <div class="form-group">
+          <label class="form-label" for="reg-name">Ваше имя</label>
+          <input type="text" id="reg-name" class="form-input" required placeholder="Константин Константинов">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="reg-company">Название компании</label>
+          <input type="text" id="reg-company" class="form-input" required placeholder="ТОО Рога и Копыта">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="reg-email">Рабочий Email</label>
+          <input type="email" id="reg-email" class="form-input" required placeholder="ceo@company.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="reg-password">Пароль</label>
+          <input type="password" id="reg-password" class="form-input" required minlength="6" placeholder="Минимум 6 символов">
+        </div>
+        <div class="form-group flex items-start gap-2" style="margin-top: var(--space-2);">
+          <input type="checkbox" id="reg-agree" required style="margin-top: 4px;">
+          <label for="reg-agree" style="font-size: var(--fs-xs); color: var(--text-secondary); line-height: var(--lh-tight);">
+            Я даю информированное согласие на обработку персональных данных и запись сессий согласно <a href="#" style="text-decoration: underline;">Политике безопасности</a>.
+          </label>
+        </div>
+        <button type="submit" class="btn btn--primary w-full" style="margin-top: var(--space-4);">Зарегистрировать компанию</button>
+      </form>
+    </div>
+
+    <div class="text-center" style="margin-top: var(--space-6);">
+      <a href="index.html" style="font-size: var(--fs-sm); color: var(--text-tertiary);">&larr; На главную</a>
+    </div>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

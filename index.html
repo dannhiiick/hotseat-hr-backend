@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Горячий стул — ИИ HR-Агент для командной обратной связи</title>
+  <meta name="description" content="Обучающий ИИ-агент, который сопровождает команду в проведении сессий обратной связи «Горячий стул». Контроль токсичности и нарушения правил в реальном времени.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/landing.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="nav">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">
+        <div class="nav__logo-icon">ГС</div>
+        <span>Горячий Стул</span>
+      </a>
+      <ul class="nav__links">
+        <li><a href="#how" class="nav__link">Как это работает</a></li>
+        <li><a href="#features" class="nav__link">Возможности</a></li>
+        <li><a href="#messengers" class="nav__link">Мессенджеры</a></li>
+        <li><a href="#pricing" class="nav__link">Тарифы</a></li>
+      </ul>
+      <div class="nav__actions">
+        <a href="auth.html" class="btn btn--secondary btn--sm">Войти</a>
+        <a href="auth.html?register=true" class="btn btn--primary btn--sm">Регистрация</a>
+      </div>
+      <button class="nav__mobile-toggle" aria-label="Открыть меню">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 12h18M3 6h18M3 18h18"/>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="section hero-section">
+    <div class="container text-center hero-container">
+      <div class="hero-badge animate-fade-in">
+        <span class="badge-dot badge-dot--success badge-dot--pulse"></span>
+        <span>Интеллектуальный HR-Фасилитатор сессий</span>
+      </div>
+      <h1 class="hero-title animate-fade-up delay-1">
+        Сделайте командную обратную связь <span class="text-glow">безопасной</span> и эффективной
+      </h1>
+      <p class="hero-subtitle animate-fade-up delay-2 mx-auto">
+        Автоматизированный ИИ-агент на базе GPT-4o-mini сопровождает вашу команду на «Горячем стуле»: обучает правилам, контролирует корректность высказываний в реальном времени и выдаёт карту развития сотрудников.
+      </p>
+      <div class="hero-buttons animate-fade-up delay-3">
+        <a href="auth.html?register=true" class="btn btn--primary btn--lg">Запустить сессию</a>
+        <a href="#how" class="btn btn--secondary btn--lg">Узнать больше</a>
+      </div>
+      <div class="hero-dashboard-preview animate-scale-in delay-4 card card--glass">
+        <div class="preview-header">
+          <div class="preview-dots">
+            <span class="preview-dot"></span>
+            <span class="preview-dot"></span>
+            <span class="preview-dot"></span>
+          </div>
+          <div class="preview-title">Сессия в реальном времени - hotseat.ai</div>
+        </div>
+        <div class="preview-content">
+          <div class="preview-chat">
+            <div class="chat-message chat-message--user">
+              <div class="chat-meta">Игорь (Разработчик) → Марии (Дизайнер)</div>
+              <p class="chat-text">Маша, твои макеты классные, но ты постоянно опаздываешь с их сдачей, наверное из-за того что ты девушка и много времени тратишь на макияж.</p>
+            </div>
+            <div class="chat-message chat-message--ai animate-fade-in">
+              <div class="chat-meta-ai">ИИ-HR-Фасилитатор</div>
+              <p class="chat-text-ai"><strong>Стоп.</strong> Высказывания через призму гендерной принадлежности и упоминание внешнего вида недопустимы на «Горячем стуле».</p>
+              <div class="chat-suggestion">
+                <span>Рекомендуемая альтернатива:</span>
+                <p>«Маша, мне мешает, что дизайн сдаётся позже оговорённого времени — это сдвигает сроки разработки. Можем ли мы это обсудить?»</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works Section -->
+  <section id="how" class="section section--how" data-animate>
+    <div class="container">
+      <div class="text-center section-header">
+        <h2>Как устроен процесс</h2>
+        <p class="mx-auto">ИИ-агент берёт на себя всю сложную HR-работу от онбординга до отчётов.</p>
+      </div>
+      <div class="grid grid-4 steps-grid">
+        <div class="card step-card">
+          <div class="step-num">01</div>
+          <h5>Подключение номеров</h5>
+          <p>Введите номера телефонов вашей команды для мессенджеров (WhatsApp, Telegram). ИИ-HR появится во всех чатах.</p>
+        </div>
+        <div class="card step-card">
+          <div class="step-num">02</div>
+          <h5>Интерактивное обучение</h5>
+          <p>Каждый участник проходит 5-минутный интерактивный онбординг и тест, чтобы понять правила безопасной обратной связи.</p>
+        </div>
+        <div class="card step-card">
+          <div class="step-num">03</div>
+          <h5>Сессия обратной связи</h5>
+          <p>Команда пишет или говорит комментарии. ИИ-фасилитатор анализирует каждое высказывание до его оглашения.</p>
+        </div>
+        <div class="card step-card">
+          <div class="step-num">04</div>
+          <h5>Глубокая аналитика</h5>
+          <p>В конце вы получаете детальный отчёт: сильные стороны сотрудников, зоны роста и рекомендации по развитию.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section id="features" class="section section--features" data-animate>
+    <div class="container">
+      <div class="text-center section-header">
+        <h2>Интеллектуальные модули платформы</h2>
+        <p class="mx-auto">Всё необходимое для психологически безопасного проведения сессии без участия внешнего HR.</p>
+      </div>
+      <div class="grid grid-3 features-grid">
+        <div class="card card--interactive">
+          <h4>Интерактивный онбординг</h4>
+          <p>Специальный тест перед сессией. Обучает команду конструктивной обратной связи, предотвращая 90% типовых конфликтов.</p>
+        </div>
+        <div class="card card--interactive">
+          <h4>ИИ-модератор речи</h4>
+          <p>Быстрый анализ (менее 2 секунд). ИИ моментально выявляет запрещённые темы: переход на личности, семейный статус, гендер, возраст.</p>
+        </div>
+        <div class="card card--interactive">
+          <h4>Авто-переформулирование</h4>
+          <p>Если участник ошибается, ИИ-агент не просто блокирует его, а предлагает бережный профессиональный вариант его мысли.</p>
+        </div>
+        <div class="card card--interactive">
+          <h4>Мульти-мессенджеры</h4>
+          <p>Интеграция с WhatsApp, Telegram и Viber. Участники могут писать и общаться прямо в привычных приложениях.</p>
+        </div>
+        <div class="card card--interactive">
+          <h4>Карта зон роста</h4>
+          <p>ИИ структурирует отзывы, создавая индивидуальный профиль для каждого сотрудника: что получается круто, а над чем стоит поработать.</p>
+        </div>
+        <div class="card card--interactive">
+          <h4>Безопасность данных</h4>
+          <p>Соответствие стандартам GDPR. Все данные шифруются, сессии конфиденциальны, а ИИ-модели не обучаются на ваших текстах.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Messenger Integration Section -->
+  <section id="messengers" class="section section--messengers" data-animate>
+    <div class="container">
+      <div class="grid grid-2 items-center integration-grid">
+        <div class="integration-text">
+          <span class="badge badge--info">Интеграции</span>
+          <h2 style="margin-top: var(--space-4); margin-bottom: var(--space-6);">Подключите ваши рабочие мессенджеры</h2>
+          <p style="margin-bottom: var(--space-6);">
+            Не нужно устанавливать новые приложения. Сервисы могут ввести свои телефонные номера в дашборде, и ИИ-модели автоматически активируются в Telegram, WhatsApp и Viber для каждого участника.
+          </p>
+          <ul class="integration-list">
+            <li>Быстрая связка по QR-коду за 15 секунд</li>
+            <li>Возможность проводить сессии как анонимно, так и открыто</li>
+            <li>Распознавание речи прямо в чате (Whisper STT)</li>
+          </ul>
+        </div>
+        <div class="integration-visual">
+          <div class="card card--elevated phone-mockup">
+            <div class="phone-screen">
+              <div class="phone-header">
+                <div class="phone-status">Telegram</div>
+                <div class="phone-contact">HR Бот «Горячий Стул»</div>
+              </div>
+              <div class="phone-body">
+                <div class="phone-msg phone-msg--incoming">
+                  <div class="phone-msg-text">Здравствуйте, Дмитрий! Вы на «Горячем Стуле». Ваша команда готова дать обратную связь. Пожалуйста, выслушайте их комментарии без защиты.</div>
+                </div>
+                <div class="phone-msg phone-msg--outgoing">
+                  <div class="phone-msg-text">Хорошо, я готов слушать.</div>
+                </div>
+                <div class="phone-msg phone-msg--incoming">
+                  <div class="phone-msg-text"><strong>Отзыв 1 (Мария):</strong> Дмитрий отлично решает технические архитектурные задачи, но хочется, чтобы код документировался подробнее.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Section -->
+  <section id="pricing" class="section section--pricing" data-animate>
+    <div class="container">
+      <div class="text-center section-header">
+        <h2>Прозрачные тарифы</h2>
+        <p class="mx-auto">Выберите подходящий формат под масштаб вашей команды.</p>
+      </div>
+      <div class="grid grid-3 pricing-grid">
+        <div class="card pricing-card">
+          <div class="pricing-name">Старт</div>
+          <div class="pricing-price">0 ₸ <span>/ навсегда</span></div>
+          <p class="pricing-desc">Для небольших команд, желающих попробовать методику.</p>
+          <div class="divider"></div>
+          <ul class="pricing-features">
+            <li>До 5 участников</li>
+            <li>1 сессия в месяц</li>
+            <li>Локальный текстовый модератор</li>
+            <li>Базовый текстовый отчёт</li>
+          </ul>
+          <a href="auth.html?register=true" class="btn btn--secondary w-full" style="margin-top: auto;">Попробовать бесплатно</a>
+        </div>
+        <div class="card pricing-card pricing-card--featured">
+          <div class="featured-tag">Рекомендуем</div>
+          <div class="pricing-name">Бизнес</div>
+          <div class="pricing-price">25 000 ₸ <span>/ месяц</span></div>
+          <p class="pricing-desc">Для регулярного развития команд малого и среднего бизнеса.</p>
+          <div class="divider"></div>
+          <ul class="pricing-features">
+            <li><strong>До 15 участников</strong></li>
+            <li><strong>Безлимитные сессии</strong></li>
+            <li><strong>ИИ-модератор на GPT-4o-mini</strong></li>
+            <li>Подключение WhatsApp & Telegram</li>
+            <li>Глубокие ИИ-отчёты с рекомендациями</li>
+          </ul>
+          <a href="auth.html?register=true" class="btn btn--primary w-full" style="margin-top: auto;">Начать работу</a>
+        </div>
+        <div class="card pricing-card">
+          <div class="pricing-name">Корпоративный</div>
+          <div class="pricing-price">Индивидуально</div>
+          <p class="pricing-desc">Для крупных компаний с повышенными требованиями к безопасности.</p>
+          <div class="divider"></div>
+          <ul class="pricing-features">
+            <li>Без ограничений по участникам</li>
+            <li>Развёртывание On-Premise</li>
+            <li>Интеграция с Active Directory, 1С, Bitrix24</li>
+            <li>SLA 99.9% и персональный саппорт</li>
+            <li>Договор и оплата по счету</li>
+          </ul>
+          <a href="auth.html?register=true" class="btn btn--secondary w-full" style="margin-top: auto;">Связаться с нами</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-container">
+      <div class="footer-brand">
+        <a href="index.html" class="nav__logo">
+          <div class="nav__logo-icon">ГС</div>
+          <span>Горячий Стул</span>
+        </a>
+        <p style="margin-top: var(--space-4); font-size: var(--fs-xs);">
+          Интеллектуальная автоматизация командного фидбека и развития сотрудников.
+        </p>
+      </div>
+      <div class="footer-links">
+        <div>
+          <h6>Продукт</h6>
+          <a href="#how">Как это работает</a>
+          <a href="#features">Модули</a>
+          <a href="#pricing">Тарифы</a>
+        </div>
+        <div>
+          <h6>Правовая информация</h6>
+          <a href="#">Политика конфиденциальности</a>
+          <a href="#">Пользовательское соглашение</a>
+          <a href="#">Согласие на обработку данных</a>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 Горячий Стул. Все права защищены.</p>
+    </div>
+  </footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

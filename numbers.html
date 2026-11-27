@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Подключение аккаунтов — Горячий Стул</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/numbers.css">
+  <style>
+    .connection-grid {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: var(--space-8);
+      margin-bottom: var(--space-8);
+      align-items: start;
+    }
+    .qr-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-4);
+      padding: var(--space-6);
+      background: var(--bg-input);
+      border-radius: var(--radius-lg);
+      border: 1px dashed var(--border-hover);
+    }
+    .qr-image-wrapper {
+      width: 220px;
+      height: 220px;
+      background: #fff;
+      padding: var(--space-3);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .qr-timer {
+      font-size: var(--fs-xs);
+      color: var(--text-tertiary);
+      font-family: var(--font-mono);
+    }
+    .messenger-select-card {
+      border: 1px solid var(--border);
+      padding: var(--space-6);
+      border-radius: var(--radius-lg);
+      cursor: pointer;
+      transition: all var(--duration-normal) var(--ease-out);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+      background: var(--bg-surface);
+    }
+    .messenger-select-card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-2px);
+    }
+    .messenger-select-card.active {
+      border-color: var(--text-primary);
+      background: var(--bg-hover);
+      box-shadow: var(--shadow-glow);
+    }
+    .sandbox-chat {
+      display: flex;
+      flex-direction: column;
+      height: 350px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: #090909;
+      overflow: hidden;
+    }
+    .sandbox-messages {
+      flex: 1;
+      padding: var(--space-4);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+      overflow-y: auto;
+    }
+    .sandbox-input-area {
+      display: flex;
+      border-top: 1px solid var(--border);
+      padding: var(--space-3);
+      background: var(--bg-card);
+      gap: var(--space-3);
+    }
+    @media (max-width: 1024px) {
+      .connection-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Dynamic Header loaded via JS -->
+  <div id="nav-container"></div>
+
+  <div class="app-layout">
+    <!-- Dynamic Sidebar loaded via JS -->
+    <div id="sidebar-container"></div>
+
+    <main class="main-content">
+      <div class="page-header">
+        <h1 class="page-header__title">Подключение личных профилей</h1>
+        <p class="page-header__subtitle">Авторизуйте личный WhatsApp или Telegram аккаунт через QR-код, чтобы ИИ мог автоматически анализировать и отвечать коллегам в личных сообщениях.</p>
+      </div>
+
+      <div class="connection-grid">
+        <!-- LEFT PANEL: Connection settings -->
+        <div class="flex flex-col gap-6">
+          <div class="card flex flex-col gap-4">
+            <h5 style="margin: 0;">1. Выберите мессенджер для привязки</h5>
+            <div class="divider" style="margin: 0;"></div>
+            
+            <div class="grid grid-2 gap-4">
+              <div class="messenger-select-card active" id="select-wa" onclick="switchMessenger('whatsapp')">
+                <div style="font-size: 2rem;">WA</div>
+                <h5 style="margin: 0;">WhatsApp Web</h5>
+                <p style="font-size: var(--fs-xs); margin: 0;">Подключение личного профиля WhatsApp через сканирование QR-кода в настройках связанных устройств.</p>
+              </div>
+              <div class="messenger-select-card" id="select-tg" onclick="switchMessenger('telegram')">
+                <div style="font-size: 2rem;">TG</div>
+                <h5 style="margin: 0;">Telegram Web</h5>
+                <p style="font-size: var(--fs-xs); margin: 0;">Авторизация личного аккаунта Telegram (Userbot) через сканирование кода в настройках активных сессий.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sandbox / DM auto-reply test -->
+          <div class="card flex flex-col gap-4">
+            <h5 style="margin: 0;">Песочница автоответов ИИ (Тест лички)</h5>
+            <div class="divider" style="margin: 0;"></div>
+            <p style="font-size: var(--fs-xs); margin: 0;">Имитируйте сообщение от коллеги на ваш личный аккаунт. ИИ автоматически обработает его и выдаст автоответ.</p>
+            
+            <div class="sandbox-chat">
+              <div class="sandbox-messages" id="sandbox-messages-list">
+                <div class="phone-msg phone-msg--incoming" style="font-size: var(--fs-sm);">
+                  <strong>Коллега (Дмитрий):</strong> Привет! Слушай, ты всегда опаздываешь на наши созвоны, наверное из-за того что ты слишком стар для нашего темпа.
+                </div>
+                <div class="phone-msg phone-msg--outgoing animate-fade-in" style="font-size: var(--fs-sm); background: var(--border-hover); color: var(--text-primary); border: 1px solid var(--border);">
+                  <strong>ИИ-HR (Автоответ от вашего имени):</strong> Нарушение правил сессии (возрастная дискриминация).<br>
+                  Дмитрий, давай оценивать рабочие результаты и поведение без привязки к возрасту.
+                </div>
+              </div>
+              <div class="sandbox-input-area">
+                <input type="text" id="sandbox-input" class="form-input" placeholder="Напишите тестовое сообщение от имени коллеги..." style="flex: 1;">
+                <button class="btn btn--primary btn--sm" onclick="sendSandboxMessage()">Отправить</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT PANEL: QR Code Scanner -->
+        <div class="card flex flex-col gap-5 items-center justify-center text-center">
+          <h4 id="qr-title">Связывание WhatsApp Web</h4>
+          <p id="qr-instructions" style="font-size: var(--fs-sm); max-width: 280px; color: var(--text-secondary);">
+            Откройте WhatsApp на вашем телефоне &rarr; Настройки &rarr; Связанные устройства &rarr; Привязка устройства и наведите камеру на QR-код.
+          </p>
+
+          <div class="qr-container w-full">
+            <div class="qr-image-wrapper">
+              <img id="qr-image-tag" src="" alt="QR Code" style="width: 100%; height: 100%; object-fit: contain; display: none;" />
+              <div id="qr-loading-spinner" style="font-size: var(--fs-sm); color: var(--text-secondary);">Инициализация...</div>
+            </div>
+            <div class="qr-timer" id="qr-timer-text">Ожидание соединения с сервером...</div>
+            <div class="flex gap-2 justify-center w-full">
+              <button class="btn btn--danger btn--sm hidden" id="btn-disconnect" onclick="triggerDisconnect()">Отключить устройство</button>
+            </div>
+          </div>
+
+          <div class="divider" style="margin: 0; width: 100%;"></div>
+
+          <!-- Connected accounts list -->
+          <div class="w-full text-left">
+            <h5 style="margin-bottom: var(--space-3);">Подключенные профили</h5>
+            <div id="connected-profiles-list" class="flex flex-col gap-2">
+              <!-- Dynamic via JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/ai-agent.js"></script>
+  <script>
+    let activeMessenger = 'whatsapp';
+    let statusPollInterval = null;
+
+    document.addEventListener('DOMContentLoaded', () => {
+      if (!App.requireAuth()) return;
+
+      // Setup dynamic UI structures
+      const navContainer = document.getElementById('nav-container');
+      const sidebarContainer = document.getElementById('sidebar-container');
+      if (navContainer) navContainer.innerHTML = App.renderAppNav();
+      if (sidebarContainer) sidebarContainer.innerHTML = App.renderSidebar('numbers.html');
+      App.initNavigation();
+
+      // Trigger initial server connect for the default messenger (whatsapp)
+      triggerServerConnect(activeMessenger);
+
+      // Poll connection status every 2 seconds
+      statusPollInterval = setInterval(pollConnectionStatus, 2000);
+      pollConnectionStatus(); // initial poll
+    });
+
+    function switchMessenger(type) {
+      if (type === activeMessenger) return;
+      activeMessenger = type;
+
+      document.getElementById('select-wa').classList.toggle('active', type === 'whatsapp');
+      document.getElementById('select-tg').classList.toggle('active', type === 'telegram');
+
+      const title = document.getElementById('qr-title');
+      const inst = document.getElementById('qr-instructions');
+      const spinner = document.getElementById('qr-loading-spinner');
+      const img = document.getElementById('qr-image-tag');
+      const timer = document.getElementById('qr-timer-text');
+
+      img.style.display = 'none';
+      spinner.style.display = 'block';
+      spinner.textContent = 'Инициализация...';
+      timer.textContent = 'Запуск сессии на сервере...';
+
+      if (type === 'whatsapp') {
+        title.textContent = 'Связывание WhatsApp Web';
+        inst.innerHTML = 'Откройте WhatsApp на телефоне &rarr; Связанные устройства &rarr; Привязка устройства и отсканируйте QR-код.';
+      } else {
+        title.textContent = 'Связывание Telegram Web';
+        inst.innerHTML = 'Откройте Telegram &rarr; Настройки &rarr; Устройства &rarr; Подключить устройство и отсканируйте QR-код.';
+      }
+
+      // Tell server to spin up the correct listener
+      triggerServerConnect(type);
+    }
+
+    async function triggerServerConnect(type) {
+      try {
+        await Storage.apiCall(`/api/connect/${type}`, 'POST');
+      } catch (e) {
+        console.error("Failed to connect to server API", e);
+      }
+    }
+
+    async function pollConnectionStatus() {
+      try {
+        const data = await Storage.apiCall('/api/connect/status');
+        const currentData = data[activeMessenger];
+        
+        const spinner = document.getElementById('qr-loading-spinner');
+        const img = document.getElementById('qr-image-tag');
+        const timer = document.getElementById('qr-timer-text');
+        const discBtn = document.getElementById('btn-disconnect');
+
+        if (currentData.status === 'disconnected') {
+          img.style.display = 'none';
+          spinner.style.display = 'block';
+          spinner.textContent = 'Отключено';
+          timer.textContent = 'Нажмите на мессенджер для повторного подключения';
+          discBtn.classList.add('hidden');
+        } else if (currentData.status === 'connecting') {
+          img.style.display = 'none';
+          spinner.style.display = 'block';
+          spinner.textContent = 'Генерация сессии...';
+          timer.textContent = 'Сервер устанавливает соединение...';
+          discBtn.classList.add('hidden');
+        } else if (currentData.status === 'qr_ready' && currentData.qr) {
+          spinner.style.display = 'none';
+          img.style.display = 'block';
+          img.src = currentData.qr;
+          timer.textContent = 'Отсканируйте код для авторизации';
+          discBtn.classList.add('hidden');
+        } else if (currentData.status === 'connected') {
+          img.style.display = 'none';
+          spinner.style.display = 'block';
+          spinner.innerHTML = `<span style="color: var(--success); font-size: 3rem;">OK</span><br><strong>Подключено!</strong>`;
+          timer.textContent = `Активен: ${currentData.user?.name || 'Пользователь'}`;
+          discBtn.classList.remove('hidden');
+        }
+
+        // Render connected profiles list
+        renderProfilesList(data);
+      } catch (e) {
+        renderOfflineProfiles();
+      }
+    }
+
+    async function triggerDisconnect() {
+      if (confirm(`Отключить текущую сессию ${activeMessenger === 'whatsapp' ? 'WhatsApp' : 'Telegram'}?`)) {
+        try {
+          await Storage.apiCall('/api/connect/reset', 'POST', { messenger: activeMessenger });
+          App.showToast('Отключено', 'Устройство успешно отвязано от сервера', 'info');
+          pollConnectionStatus();
+        } catch (e) {
+          App.showToast('Ошибка', 'Не удалось отправить запрос на сервер', 'error');
+        }
+      }
+    }
+
+    function renderProfilesList(data) {
+      const list = document.getElementById('connected-profiles-list');
+      if (!list) return;
+
+      let html = '';
+      if (data.whatsapp.status === 'connected' && data.whatsapp.user) {
+        html += `
+          <div class="number-item" style="padding: var(--space-2) var(--space-4);">
+            <div class="number-item__info">
+              <div class="avatar avatar--sm" style="background: #25d366; color: #fff;">WA</div>
+              <div>
+                <div class="number-item__phone" style="font-size: var(--fs-sm);">${data.whatsapp.user.name}</div>
+                <div class="number-item__label" style="font-size: 10px;">+${data.whatsapp.user.phone}</div>
+              </div>
+            </div>
+            <span class="messenger-icon-badge messenger-icon-badge--whatsapp">whatsapp</span>
+          </div>
+        `;
+      }
+      if (data.telegram.status === 'connected' && data.telegram.user) {
+        html += `
+          <div class="number-item" style="padding: var(--space-2) var(--space-4);">
+            <div class="number-item__info">
+              <div class="avatar avatar--sm" style="background: #0088cc; color: #fff;">TG</div>
+              <div>
+                <div class="number-item__phone" style="font-size: var(--fs-sm);">${data.telegram.user.name}</div>
+                <div class="number-item__label" style="font-size: 10px;">${data.telegram.user.phone}</div>
+              </div>
+            </div>
+            <span class="messenger-icon-badge messenger-icon-badge--telegram">telegram</span>
+          </div>
+        `;
+      }
+
+      if (!html) {
+        html = '<div style="font-size: var(--fs-xs); color: var(--text-tertiary);">Нет подключенных устройств. Отсканируйте QR-код выше!</div>';
+      }
+
+      list.innerHTML = html;
+    }
+
+    function renderOfflineProfiles() {
+      const list = document.getElementById('connected-profiles-list');
+      if (list) list.innerHTML = '<div style="font-size: var(--fs-xs); color: var(--text-muted);">Бэкэнд отключен. Запустите Express сервер!</div>';
+    }
+
+    async function sendSandboxMessage() {
+      const input = document.getElementById('sandbox-input');
+      const chat = document.getElementById('sandbox-messages-list');
+      if (!input || !chat || !input.value.trim()) return;
+
+      const text = input.value.trim();
+      input.value = '';
+
+      // Append incoming message
+      const incomingDiv = document.createElement('div');
+      incomingDiv.className = 'phone-msg phone-msg--incoming animate-fade-in';
+      incomingDiv.style.fontSize = 'var(--fs-sm)';
+      incomingDiv.innerHTML = `<strong>Коллега:</strong> ${text}`;
+      chat.appendChild(incomingDiv);
+      chat.scrollTop = chat.scrollHeight;
+
+      // Ask AI for analysis
+      const analysis = await AIAgent.analyzeStatement(text);
+
+      setTimeout(() => {
+        // Append AI response
+        const outgoingDiv = document.createElement('div');
+        outgoingDiv.className = 'phone-msg phone-msg--outgoing animate-fade-in';
+        outgoingDiv.style.fontSize = 'var(--fs-sm)';
+        outgoingDiv.style.background = 'var(--border-hover)';
+        outgoingDiv.style.color = 'var(--text-primary)';
+        outgoingDiv.style.border = '1px solid var(--border)';
+        
+        let responseHTML = '';
+        if (analysis.verdict === 'нарушение') {
+          responseHTML = `<strong>ИИ-HR (Автоответ):</strong> Нарушение правил (${analysis.category}).<br>${analysis.explanation}`;
+          if (analysis.suggestion) {
+            responseHTML += `<br><br><em>Предложенная альтернатива:</em> "${analysis.suggestion}"`;
+          }
+        } else if (analysis.verdict === 'требует_корректировки') {
+          responseHTML = `<strong>ИИ-HR (Автоответ):</strong> Требует корректировки.<br>${analysis.explanation}`;
+          if (analysis.suggestion) {
+            responseHTML += `<br><br><em>Попробуйте сказать так:</em> "${analysis.suggestion}"`;
+          }
+        } else {
+          responseHTML = `<strong>ИИ-HR (Автоответ):</strong> Допустимо. Спасибо за конструктивный фидбек! Он зафиксирован в отчете.`;
+        }
+
+        outgoingDiv.innerHTML = responseHTML;
+        chat.appendChild(outgoingDiv);
+        chat.scrollTop = chat.scrollHeight;
+      }, 1000);
+    }
+  </script>
+</body>
+</html>
