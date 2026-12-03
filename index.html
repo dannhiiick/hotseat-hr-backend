@@ -21,7 +21,7 @@
         <li><a href="#how" class="nav__link">Как это работает</a></li>
         <li><a href="#features" class="nav__link">Возможности</a></li>
         <li><a href="#messengers" class="nav__link">Мессенджеры</a></li>
-        <li><a href="#pricing" class="nav__link">Тарифы</a></li>
+        <li><a href="#pricing" class="nav__link">Пилот и стоимость</a></li>
       </ul>
       <div class="nav__actions">
         <a href="auth.html" class="btn btn--secondary btn--sm">Войти</a>
@@ -46,7 +46,7 @@
         Сделайте командную обратную связь <span class="text-glow">безопасной</span> и эффективной
       </h1>
       <p class="hero-subtitle animate-fade-up delay-2 mx-auto">
-        Автоматизированный ИИ-агент на базе GPT-4o-mini сопровождает вашу команду на «Горячем стуле»: обучает правилам, контролирует корректность высказываний в реальном времени и выдаёт карту развития сотрудников.
+        MVP помогает подготовить и провести «Горячий стул»: обучает правилам, проверяет текстовые формулировки и собирает данные для отчёта. Без OPENAI_API_KEY работает только локальный эвристический анализ.
       </p>
       <div class="hero-buttons animate-fade-up delay-3">
         <a href="auth.html?register=true" class="btn btn--primary btn--lg">Запустить сессию</a>
@@ -87,13 +87,13 @@
     <div class="container">
       <div class="text-center section-header">
         <h2>Как устроен процесс</h2>
-        <p class="mx-auto">ИИ-агент берёт на себя всю сложную HR-работу от онбординга до отчётов.</p>
+        <p class="mx-auto">Инструмент помогает провести сессию по шагам и проверить текст обратной связи; он не заменяет ведущего или HR-специалиста.</p>
       </div>
       <div class="grid grid-4 steps-grid">
         <div class="card step-card">
           <div class="step-num">01</div>
-          <h5>Подключение номеров</h5>
-          <p>Введите номера телефонов вашей команды для мессенджеров (WhatsApp, Telegram). ИИ-HR появится во всех чатах.</p>
+          <h5>Подготовка участников</h5>
+          <p>Добавьте участников и настройте сессию. Подключения Telegram и WhatsApp требуют отдельной настройки.</p>
         </div>
         <div class="card step-card">
           <div class="step-num">02</div>
@@ -103,12 +103,12 @@
         <div class="card step-card">
           <div class="step-num">03</div>
           <h5>Сессия обратной связи</h5>
-          <p>Команда пишет или говорит комментарии. ИИ-фасилитатор анализирует каждое высказывание до его оглашения.</p>
+          <p>Участники вводят комментарии текстом. Голосовой ввод зависит от поддержки SpeechRecognition в браузере; серверного Whisper нет.</p>
         </div>
         <div class="card step-card">
           <div class="step-num">04</div>
           <h5>Глубокая аналитика</h5>
-          <p>В конце вы получаете детальный отчёт: сильные стороны сотрудников, зоны роста и рекомендации по развитию.</p>
+          <p>После сессии доступны данные для обзора сильных сторон, зон роста и следующих шагов.</p>
         </div>
       </div>
     </div>
@@ -124,27 +124,27 @@
       <div class="grid grid-3 features-grid">
         <div class="card card--interactive">
           <h4>Интерактивный онбординг</h4>
-          <p>Специальный тест перед сессией. Обучает команду конструктивной обратной связи, предотвращая 90% типовых конфликтов.</p>
+          <p>Онбординг знакомит команду с правилами конструктивной обратной связи. Влияние на конфликты ещё не измерялось.</p>
         </div>
         <div class="card card--interactive">
           <h4>ИИ-модератор речи</h4>
-          <p>Быстрый анализ (менее 2 секунд). ИИ моментально выявляет запрещённые темы: переход на личности, семейный статус, гендер, возраст.</p>
+          <p>Локальные правила и, при настроенном API-ключе, OpenAI помогают искать запрещённые темы. Точность и скорость требуют пилотной проверки.</p>
         </div>
         <div class="card card--interactive">
           <h4>Авто-переформулирование</h4>
-          <p>Если участник ошибается, ИИ-агент не просто блокирует его, а предлагает бережный профессиональный вариант его мысли.</p>
+          <p>Для найденного нарушения сервис показывает объяснение и вариант рабочей переформулировки; ведущий проверяет результат.</p>
         </div>
         <div class="card card--interactive">
           <h4>Мульти-мессенджеры</h4>
-          <p>Интеграция с WhatsApp, Telegram и Viber. Участники могут писать и общаться прямо в привычных приложениях.</p>
+          <p>В проекте предусмотрены подключения WhatsApp и Telegram. Viber не поддерживается; для мессенджеров нужна настройка учётных данных.</p>
         </div>
         <div class="card card--interactive">
           <h4>Карта зон роста</h4>
           <p>ИИ структурирует отзывы, создавая индивидуальный профиль для каждого сотрудника: что получается круто, а над чем стоит поработать.</p>
         </div>
         <div class="card card--interactive">
-          <h4>Безопасность данных</h4>
-          <p>Соответствие стандартам GDPR. Все данные шифруются, сессии конфиденциальны, а ИИ-модели не обучаются на ваших текстах.</p>
+          <h4>Ограничения демо</h4>
+          <p>Сервис работает на бесплатном Render с временным файловым хранилищем. Не вводите реальные персональные или HR-данные. Юридическая и security-проверка не проводились.</p>
         </div>
       </div>
     </div>
@@ -158,12 +158,12 @@
           <span class="badge badge--info">Интеграции</span>
           <h2 style="margin-top: var(--space-4); margin-bottom: var(--space-6);">Подключите ваши рабочие мессенджеры</h2>
           <p style="margin-bottom: var(--space-6);">
-            Не нужно устанавливать новые приложения. Сервисы могут ввести свои телефонные номера в дашборде, и ИИ-модели автоматически активируются в Telegram, WhatsApp и Viber для каждого участника.
+            Для Telegram и WhatsApp предусмотрены подключения, требующие настройки и авторизации. Эти интеграции не нужны для текстового демо.
           </p>
           <ul class="integration-list">
-            <li>Быстрая связка по QR-коду за 15 секунд</li>
-            <li>Возможность проводить сессии как анонимно, так и открыто</li>
-            <li>Распознавание речи прямо в чате (Whisper STT)</li>
+            <li>Подключение мессенджеров требует отдельной настройки</li>
+            <li>Анонимность участников в этом MVP не подтверждена</li>
+            <li>Голосовой ввод зависит от браузера; серверного STT нет</li>
           </ul>
         </div>
         <div class="integration-visual">
@@ -195,51 +195,48 @@
   <section id="pricing" class="section section--pricing" data-animate>
     <div class="container">
       <div class="text-center section-header">
-        <h2>Прозрачные тарифы</h2>
-        <p class="mx-auto">Выберите подходящий формат под масштаб вашей команды.</p>
+        <h2>Пилот и стоимость</h2>
+        <p class="mx-auto">Тарифы и стоимость внедрения пока не подтверждены; сначала измерим пользу и расходы пилота.</p>
       </div>
       <div class="grid grid-3 pricing-grid">
         <div class="card pricing-card">
-          <div class="pricing-name">Старт</div>
-          <div class="pricing-price">0 ₸ <span>/ навсегда</span></div>
-          <p class="pricing-desc">Для небольших команд, желающих попробовать методику.</p>
+          <div class="pricing-name">Демо</div>
+          <div class="pricing-price">Тестовый режим</div>
+          <p class="pricing-desc">Текущий бесплатный Render-сервис — только для проверки на синтетических данных.</p>
           <div class="divider"></div>
           <ul class="pricing-features">
-            <li>До 5 участников</li>
-            <li>1 сессия в месяц</li>
-            <li>Локальный текстовый модератор</li>
-            <li>Базовый текстовый отчёт</li>
+            <li>Файлы могут теряться при простое или перезапуске</li>
+            <li>Локальный эвристический анализ без API-ключа</li>
+            <li>Не используйте реальные HR-данные</li>
           </ul>
-          <a href="auth.html?register=true" class="btn btn--secondary w-full" style="margin-top: auto;">Попробовать бесплатно</a>
+          <a href="auth.html?register=true" class="btn btn--secondary w-full" style="margin-top: auto;">Открыть демо</a>
         </div>
         <div class="card pricing-card pricing-card--featured">
           <div class="featured-tag">Рекомендуем</div>
-          <div class="pricing-name">Бизнес</div>
-          <div class="pricing-price">25 000 ₸ <span>/ месяц</span></div>
-          <p class="pricing-desc">Для регулярного развития команд малого и среднего бизнеса.</p>
+          <div class="pricing-name">Пилот</div>
+          <div class="pricing-price">Смета не готова</div>
+          <p class="pricing-desc">Состав и стоимость определяются после интервью и замеров.</p>
           <div class="divider"></div>
           <ul class="pricing-features">
-            <li><strong>До 15 участников</strong></li>
-            <li><strong>Безлимитные сессии</strong></li>
-            <li><strong>ИИ-модератор на GPT-4o-mini</strong></li>
-            <li>Подключение WhatsApp & Telegram</li>
-            <li>Глубокие ИИ-отчёты с рекомендациями</li>
+            <li>Согласовать целевую аудиторию</li>
+            <li>Измерить время сессии до/после</li>
+            <li>Проверить качество правил анализа</li>
+            <li>Учесть Render, API и поддержку</li>
           </ul>
-          <a href="auth.html?register=true" class="btn btn--primary w-full" style="margin-top: auto;">Начать работу</a>
+          <a href="auth.html?register=true" class="btn btn--primary w-full" style="margin-top: auto;">Обсудить пилот</a>
         </div>
         <div class="card pricing-card">
-          <div class="pricing-name">Корпоративный</div>
-          <div class="pricing-price">Индивидуально</div>
-          <p class="pricing-desc">Для крупных компаний с повышенными требованиями к безопасности.</p>
+          <div class="pricing-name">Внедрение</div>
+          <div class="pricing-price">Не оценено</div>
+          <p class="pricing-desc">Нужны оценка инфраструктуры, безопасности и применимых требований.</p>
           <div class="divider"></div>
           <ul class="pricing-features">
-            <li>Без ограничений по участникам</li>
-            <li>Развёртывание On-Premise</li>
-            <li>Интеграция с Active Directory, 1С, Bitrix24</li>
-            <li>SLA 99.9% и персональный саппорт</li>
-            <li>Договор и оплата по счету</li>
+            <li>Постоянное хранение данных</li>
+            <li>Проверка доступа и обработки данных</li>
+            <li>Юридическое ревью</li>
+            <li>Поддержка и SLA — после согласования</li>
           </ul>
-          <a href="auth.html?register=true" class="btn btn--secondary w-full" style="margin-top: auto;">Связаться с нами</a>
+          <a href="auth.html?register=true" class="btn btn--secondary w-full" style="margin-top: auto;">Оценить внедрение</a>
         </div>
       </div>
     </div>
@@ -262,13 +259,13 @@
           <h6>Продукт</h6>
           <a href="#how">Как это работает</a>
           <a href="#features">Модули</a>
-          <a href="#pricing">Тарифы</a>
+          <a href="#pricing">Пилот и стоимость</a>
         </div>
         <div>
           <h6>Правовая информация</h6>
-          <a href="#">Политика конфиденциальности</a>
-          <a href="#">Пользовательское соглашение</a>
-          <a href="#">Согласие на обработку данных</a>
+          <span>Политика конфиденциальности: готовится</span>
+          <span>Пользовательское соглашение: готовится</span>
+          <span>Согласие на обработку данных: готовится</span>
         </div>
       </div>
     </div>
