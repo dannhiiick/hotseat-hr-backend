@@ -9,7 +9,6 @@ const Storage = {
     TOKEN: 'hs_token',
     COMPANY: 'hs_company',
     SETTINGS: 'hs_settings',
-    API_KEY: 'hs_api_key',
   },
 
   // ---- Token & User Cache ----
@@ -224,19 +223,6 @@ const Storage = {
     const updated = { ...settings, ...partial };
     localStorage.setItem(this.KEYS.SETTINGS, JSON.stringify(updated));
     return updated;
-  },
-
-  // ---- API Key ----
-  getApiKey() {
-    return localStorage.getItem(this.KEYS.API_KEY);
-  },
-
-  setApiKey(key) {
-    if (key) {
-      localStorage.setItem(this.KEYS.API_KEY, key);
-    } else {
-      localStorage.removeItem(this.KEYS.API_KEY);
-    }
   },
 
   // ---- Utilities ----

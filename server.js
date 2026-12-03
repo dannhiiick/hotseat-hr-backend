@@ -6,7 +6,6 @@ const express = require('express');
 const cors = require('cors');
 const fs = require('fs');
 const path = require('path');
-const { OpenAI } = require('openai');
 const QRCode = require('qrcode');
 require('dotenv').config();
 
@@ -981,20 +980,6 @@ function rememberConversationMessage(conversationId, role, content) {
   history.push({ role, content: String(content).slice(0, 1200), at: new Date().toISOString() });
   conversationMemory.set(conversationId, history.slice(-CONVERSATION_MEMORY_LIMIT));
 }
-// ---- OpenAI API Setup ----
-function initOpenAI() {
-  const apiKey = process.env.OPENAI_API_KEY || '';
-  const baseURL = process.env.OPENAI_BASE_URL || undefined;
-
-  openai = new OpenAI({
-    apiKey: apiKey,
-    baseURL: baseURL,
-  });
-}
-
-let openai;
-initOpenAI();
-
 // Dynamic system prompt that includes company context
 function buildSystemPrompt(context = {}) {
   const db = readDB();
@@ -1154,22 +1139,81 @@ function mergeAnalysisWithHardRules(text, aiAnalysis, context = {}) {
 }
 
 async function getChatCompletion(messages, options = {}) {
-  if (!process.env.OPENAI_API_KEY) {
-    throw new Error('OPENAI_API_KEY is not configured');
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey) {
+    throw new Error('GEMINI_API_KEY is not configured');
   }
 
-  const request = {
-    model: options.model || process.env.OPENAI_MODEL || 'gpt-4o-mini',
-    messages,
+  const systemInstructions = [];
+  const contents = [];
+  for (const message of Array.isArray(messages) ? messages : []) {
+    if (!message || typeof message !== 'object') continue;
+
+    const text = typeof message.content === 'string'
+      ? message.content
+      : Array.isArray(message.content)
+        ? message.content.map(part => typeof part === 'string' ? part : part?.text || '').join('\n')
+        : '';
+    if (!text.trim()) continue;
+
+    const role = message.role || 'user';
+    if (role === 'system' || role === 'developer') {
+      systemInstructions.push(text);
+      continue;
+    }
+
+    const geminiRole = role === 'assistant' ? 'model' : 'user';
+    const previousContent = contents[contents.length - 1];
+    if (previousContent && previousContent.role === geminiRole) {
+      previousContent.parts[0].text += `\n${text}`;
+    } else {
+      contents.push({ role: geminiRole, parts: [{ text }] });
+    }
+  }
+
+  if (!contents.length) {
+    throw new Error('At least one user message is required');
+  }
+
+  const generationConfig = {
     temperature: options.temperature ?? 0.25,
-    max_tokens: options.maxTokens || options.max_tokens || 1000
+    maxOutputTokens: options.maxTokens || options.max_tokens || 1000
   };
   const responseFormat = options.responseFormat || options.response_format;
-  if (responseFormat) request.response_format = responseFormat;
+  if (responseFormat?.type === 'json_object') {
+    generationConfig.responseMimeType = 'application/json';
+  }
 
-  const completion = await openai.chat.completions.create(request);
+  const model = process.env.GEMINI_MODEL || 'gemini-4-hydrogen';
+  const request = { contents, generationConfig };
+  if (systemInstructions.length) {
+    request.systemInstruction = { parts: [{ text: systemInstructions.join('\n\n') }] };
+  }
 
-  return completion.choices?.[0]?.message?.content || '';
+  const response = await fetch(
+    `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
+    {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-goog-api-key': apiKey
+      },
+      body: JSON.stringify(request)
+    }
+  );
+  const result = await response.json();
+  if (!response.ok) {
+    throw new Error(result.error?.message || `Gemini API request failed (${response.status})`);
+  }
+
+  const content = result.candidates?.[0]?.content?.parts
+    ?.map(part => part.text || '')
+    .join('') || '';
+  if (!content) {
+    throw new Error('Gemini API returned no text content');
+  }
+
+  return content;
 }
 
 async function analyzeTextWithAI(text, context = {}) {
@@ -1178,7 +1222,7 @@ async function analyzeTextWithAI(text, context = {}) {
     return hardRuleAnalysis;
   }
 
-  if (!process.env.OPENAI_API_KEY) {
+  if (!process.env.GEMINI_API_KEY) {
     return hardRuleAnalysis;
   }
 
@@ -1632,54 +1676,12 @@ app.post('/api/connect/reset', authenticateToken, (req, res) => {
   res.json({ success: true });
 });
 
-// ---- API Key Sync Endpoint ----
-app.post('/api/settings/apikey', async (req, res) => {
-  const { apiKey } = req.body;
-  if (!apiKey) return res.status(400).json({ error: 'apiKey is required' });
-
-  try {
-    const envPath = path.join(__dirname, '.env');
-    let envContent = '';
-    if (fs.existsSync(envPath)) {
-      envContent = fs.readFileSync(envPath, 'utf8');
-    }
-
-    if (envContent.includes('OPENAI_API_KEY=')) {
-      envContent = envContent.replace(/OPENAI_API_KEY=.*/g, `OPENAI_API_KEY=${apiKey}`);
-    } else {
-      envContent += `\nOPENAI_API_KEY=${apiKey}\n`;
-    }
-
-    fs.writeFileSync(envPath, envContent, 'utf8');
-
-    // Hot-reload
-    process.env.OPENAI_API_KEY = apiKey;
-    initOpenAI();
-
-    // Validate the key by attempting to fetch models
-    let warning = null;
-    try {
-      await openai.models.list();
-      console.log('[Settings] API key successfully validated on AI server!');
-    } catch (validationErr) {
-      console.warn('[Settings] API key saved, but validation failed:', validationErr.message);
-      warning = `API-ключ сохранен, но сервер возвращает ошибку (возможно, неверный URL/модель, исчерпан лимит или баланс равен нулю): "${validationErr.message}"`;
-    }
-
-    res.json({ 
-      success: true, 
-      warning: !!warning,
-      message: warning || 'API-ключ сохранен и успешно активирован!' 
-    });
-  } catch (err) {
-    console.error('[Settings] Failed to save API key:', err);
-    res.status(500).json({ error: err.message });
-  }
-});
-
 app.get('/api/settings/apikey/status', (req, res) => {
-  const hasKey = !!process.env.OPENAI_API_KEY;
-  res.json({ configured: hasKey });
+  res.json({
+    configured: !!process.env.GEMINI_API_KEY,
+    provider: 'Gemini',
+    model: process.env.GEMINI_MODEL || 'gemini-4-hydrogen'
+  });
 });
 
 // ---- Employee Profiles Recalculation ----
@@ -1968,7 +1970,7 @@ app.post('/api/analyze', authenticateToken, async (req, res) => {
 
 app.post('/api/call-ai', authenticateToken, async (req, res) => {
   const { messages, options } = req.body;
-  if (!messages) return res.status(400).json({ error: 'Messages required' });
+  if (!Array.isArray(messages)) return res.status(400).json({ error: 'Messages must be an array' });
   try {
     const content = await getChatCompletion(messages, options);
     res.json({ content });
@@ -2594,7 +2596,7 @@ app.listen(PORT, async () => {
   console.log(`=================================================`);
   console.log(`HOT SEAT HR SERVER running on http://localhost:${PORT}`);
   console.log(`=================================================`);
-  console.log(`[AI] API Key configured: ${!!process.env.OPENAI_API_KEY}`);
+  console.log(`[AI] Gemini API key configured: ${!!process.env.GEMINI_API_KEY}`);
 
   // Auto-reconnect saved sessions for all companies
   try {

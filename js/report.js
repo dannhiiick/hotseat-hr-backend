@@ -42,16 +42,18 @@ document.addEventListener('DOMContentLoaded', async () => {
   // ---- Generate AI Summary ----
   const summaryBox = document.getElementById('ai-summary-text');
   
-  if (Storage.getApiKey()) {
-    // Generate dynamically using GPT-4o-mini
-    try {
+  try {
+    const response = await fetch('/api/settings/apikey/status');
+    if (!response.ok) throw new Error(`Gemini status check failed (${response.status})`);
+    const { configured } = await response.json();
+    if (configured) {
       const reportContent = await AIAgent.generateReport(session);
       summaryBox.innerHTML = formatMarkdown(reportContent);
-    } catch {
+    } else {
       summaryBox.innerHTML = generateLocalReportSummary(session);
     }
-  } else {
-    // Local offline heuristics fallback
+  } catch (error) {
+    console.error('[Gemini] Report generation unavailable:', error);
     summaryBox.innerHTML = generateLocalReportSummary(session);
   }
 

@@ -10,7 +10,7 @@ const App = {
     this.initModals();
     this.initAnimations();
     Storage.seedDemoData();
-    this.syncApiKeyToServer();
+    localStorage.removeItem('hs_api_key');
   },
 
   // ---- Navigation ----
@@ -298,8 +298,8 @@ const App = {
       <div class="sidebar__section">
         <div class="sidebar__title">Настройки</div>
         <a href="#" class="sidebar__link" onclick="App.openApiKeyModal(); return false;">
-          <span class="sidebar__icon">AK</span>
-          API Ключ
+          <span class="sidebar__icon">AI</span>
+          Gemini API
         </a>
       </div>
     </aside>`;
@@ -310,78 +310,44 @@ const App = {
     const existing = document.getElementById('api-key-modal');
     if (existing) existing.remove();
 
-    const currentKey = Storage.getApiKey();
-    const masked = currentKey ? currentKey.slice(0, 7) + '...' + currentKey.slice(-4) : '';
-
     const overlay = document.createElement('div');
     overlay.id = 'api-key-modal';
     overlay.className = 'modal-overlay active';
     overlay.innerHTML = `
       <div class="modal">
         <div class="modal__header">
-          <h3 class="modal__title">API Ключ OpenAI</h3>
+          <h3 class="modal__title">Gemini API</h3>
           <button class="modal__close">x</button>
         </div>
-        <div class="form-group" style="margin-bottom: var(--space-4);">
-          <label class="form-label">Ключ API</label>
-          <input type="password" class="form-input" id="api-key-input" 
-            placeholder="sk-..." value="${currentKey || ''}" />
-          <span class="form-hint">
-            ${currentKey ? `Текущий: ${masked}` : 'Введите ключ для подключения GPT-4o-mini'}
-          </span>
-        </div>
         <p style="font-size: var(--fs-sm); color: var(--text-tertiary); margin-bottom: var(--space-4);">
-          Ключ хранится локально в вашем браузере и используется для анализа высказываний через GPT-4o-mini. 
-          Без ключа платформа работает в демо-режиме с локальными правилами.
+          Ключ Gemini настраивается администратором в Render: сервис hotseat-hr → Environment → GEMINI_API_KEY.
+          Не вставляйте секретный ключ в браузер. Без ключа остаётся локальный эвристический анализ.
         </p>
+        <p id="gemini-api-status" class="form-hint">Проверяем подключение…</p>
         <div class="modal__footer">
-          <button class="btn btn--secondary" onclick="App.closeModal('api-key-modal')">Отмена</button>
-          <button class="btn btn--primary" onclick="App.saveApiKey()">Сохранить</button>
+          <button class="btn btn--primary" onclick="App.closeModal('api-key-modal')">Понятно</button>
         </div>
       </div>
     `;
     document.body.appendChild(overlay);
-  },
 
-  saveApiKey() {
-    const input = document.getElementById('api-key-input');
-    if (input) {
-      const key = input.value.trim();
-      if (key) {
-        Storage.setApiKey(key);
-        fetch('/api/settings/apikey', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ apiKey: key })
-        }).then(r => r.json()).then(data => {
-          if (data.success) {
-            if (data.warning) {
-              this.showToast('Предупреждение OpenAI', data.message, 'warning', 8000);
-            } else {
-              this.showToast('AI Activated', 'API-ключ успешно сохранен и активирован!', 'success');
-            }
-          }
-        }).catch(() => {
-          this.showToast('Saved locally', 'Key saved in browser. Server sync failed - restart server manually.', 'warning');
-        });
-      } else {
-        Storage.remove(Storage.KEYS.API_KEY);
-        this.showToast('Removed', 'API key removed. Working in demo mode.', 'info');
-      }
-      this.closeModal('api-key-modal');
-    }
-  },
-
-  // Sync API key from localStorage to server on page load
-  syncApiKeyToServer() {
-    const key = Storage.getApiKey();
-    if (key) {
-      fetch('/api/settings/apikey', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ apiKey: key })
-      }).catch(() => { /* server not available, ignore */ });
-    }
+    const status = document.getElementById('gemini-api-status');
+    fetch('/api/settings/apikey/status')
+      .then(response => {
+        if (!response.ok) throw new Error(`Status check failed (${response.status})`);
+        return response.json();
+      })
+      .then(data => {
+        if (!status) return;
+        status.textContent = data.configured
+          ? `Подключён: ${data.provider} (${data.model}).`
+          : 'Ключ не настроен. Работает локальный резервный анализ.';
+      })
+      .catch(error => {
+        if (!status) return;
+        status.textContent = 'Не удалось проверить статус Gemini API.';
+        console.error('[Gemini] Status check failed:', error);
+      });
   },
 };
 

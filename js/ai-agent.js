@@ -1,5 +1,5 @@
 /* ============================================
-   AI-AGENT.JS — HR-фасилитатор на GPT-4o-mini
+   AI-AGENT.JS — HR-фасилитатор с поддержкой Gemini API
    ============================================ */
 
 const AIAgent = {
@@ -77,50 +77,22 @@ const AIAgent = {
 
   // ---- API Integration ----
   async callAPI(messages, options = {}) {
-    const apiKey = Storage.getApiKey();
-    
-    // If no client API key is configured, proxy the call to the server-side unified AI API endpoint!
-    if (!apiKey) {
-      try {
-        const res = await fetch('/api/call-ai', {
-          method: 'POST',
-          headers: Storage.getHeaders(),
-          body: JSON.stringify({ messages, options })
-        });
-        if (res.ok) {
-          const data = await res.json();
-          return data.content;
-        }
-      } catch (e) {
-        console.warn("Backend API not reachable, using local fallback rules.", e);
-      }
-      return this.getFallbackResponse(messages);
-    }
-
     try {
-      const response = await fetch('https://api.openai.com/v1/chat/completions', {
+      const response = await fetch('/api/call-ai', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${apiKey}`,
-        },
-        body: JSON.stringify({
-          model: options.model || 'gpt-4o-mini',
-          messages: messages,
-          temperature: options.temperature || 0.3,
-          max_tokens: options.maxTokens || 1000,
-        }),
+        headers: Storage.getHeaders(),
+        body: JSON.stringify({ messages, options })
       });
 
       if (!response.ok) {
-        const err = await response.json().catch(() => ({}));
-        throw new Error(err.error?.message || `API Error: ${response.status}`);
+        const error = await response.json().catch(() => ({}));
+        throw new Error(error.error || `Gemini API request failed (${response.status})`);
       }
 
       const data = await response.json();
-      return data.choices[0].message.content;
+      return data.content;
     } catch (error) {
-      console.error('AI API Error:', error);
+      console.warn('Gemini backend unavailable, using local fallback rules.', error);
       return this.getFallbackResponse(messages);
     }
   },
@@ -270,7 +242,7 @@ ${(session.incidents || []).length > 0
     }
 
     // Generic fallback for reports
-    return 'Для полноценного анализа требуется подключение к API OpenAI. Введите API-ключ в настройках.';
+    return 'Для генеративного анализа администратор должен добавить GEMINI_API_KEY в переменные окружения Render.';
   },
 
   // ---- Local rule-based analysis (no API) ----
