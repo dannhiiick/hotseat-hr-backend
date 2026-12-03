@@ -29,5 +29,6 @@ venv/
 *.doc
 *.docx
 *.pdf
+!presentation.pdf
 /data/
 /_test_token.txt

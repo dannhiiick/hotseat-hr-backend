@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: hotseat-hr
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATA_DIR
+        value: /tmp/hotseat-data
+      - key: JWT_SECRET
+        generateValue: true

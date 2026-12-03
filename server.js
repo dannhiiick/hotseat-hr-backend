@@ -32,20 +32,45 @@ const PORT = process.env.PORT || 8081;
 
 app.use(cors());
 app.use(express.json());
-app.use(express.static(path.join(__dirname)));
+const publicHtmlPages = new Set([
+  'auth.html',
+  'chat.html',
+  'dashboard.html',
+  'employee-profile.html',
+  'employees.html',
+  'index.html',
+  'numbers.html',
+  'onboarding.html',
+  'presentation.html',
+  'report.html',
+  'session.html',
+  'team-analytics.html'
+]);
+app.get('/', (req, res) => res.sendFile(path.join(__dirname, 'index.html')));
+app.get('/:page.html', (req, res, next) => {
+  const fileName = `${req.params.page}.html`;
+  if (!publicHtmlPages.has(fileName)) return next();
+  res.sendFile(path.join(__dirname, fileName));
+});
+app.use('/css', express.static(path.join(__dirname, 'css')));
+app.use('/js', express.static(path.join(__dirname, 'js')));
+app.get('/presentation.pdf', (req, res) => res.sendFile(path.join(__dirname, 'presentation.pdf')));
 
 // ---- JWT and Cryptography Setup ----
 const jwt = require('jsonwebtoken');
 const bcrypt = require('bcryptjs');
-const JWT_SECRET = process.env.JWT_SECRET || 'hotseat-secret-key-12345';
+const JWT_SECRET = process.env.JWT_SECRET || (process.env.NODE_ENV === 'production' ? null : 'hotseat-secret-key-12345');
+if (!JWT_SECRET) {
+  throw new Error('JWT_SECRET must be set when NODE_ENV is production');
+}
 
 // ---- Database Setup ----
-const DATA_DIR = path.join(__dirname, 'data');
+const DATA_DIR = path.resolve(process.env.DATA_DIR || path.join(__dirname, 'data'));
 const DB_FILE = path.join(DATA_DIR, 'db.json');
 const SESSIONS_DIR = path.join(DATA_DIR, 'sessions');
 
-if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR);
-if (!fs.existsSync(SESSIONS_DIR)) fs.mkdirSync(SESSIONS_DIR);
+fs.mkdirSync(DATA_DIR, { recursive: true });
+fs.mkdirSync(SESSIONS_DIR, { recursive: true });
 
 const DEFAULT_CRITERIA = {
   communication: 'Ясность, уважение, умение слушать и доносить мысль.',
@@ -2561,6 +2586,10 @@ app.get('/api/analytics/team', authenticateToken, requireAdmin, (req, res) => {
 
 
 // Start server
+app.get('/health', (req, res) => {
+  res.status(200).json({ status: 'ok' });
+});
+
 app.listen(PORT, async () => {
   console.log(`=================================================`);
   console.log(`HOT SEAT HR SERVER running on http://localhost:${PORT}`);

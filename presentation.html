@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Горячий стул — MVP</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #f4f4f7;
+      --muted: #b7bac8;
+      --accent: #ff765e;
+      --mint: #72e0c1;
+      --panel: #1c2030;
+      --line: rgba(255,255,255,.13);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #10131d;
+      color: var(--ink);
+      font: 20px/1.45 "Segoe UI", Arial, sans-serif;
+    }
+    .slide {
+      width: 1280px;
+      height: 720px;
+      padding: 68px 82px 56px;
+      position: relative;
+      overflow: hidden;
+      page-break-after: always;
+      background:
+        radial-gradient(ellipse at 92% 10%, rgba(255,118,94,.16), transparent 34%),
+        radial-gradient(ellipse at 6% 100%, rgba(114,224,193,.10), transparent 36%),
+        #141824;
+    }
+    .slide:last-child { page-break-after: auto; }
+    .topline, .foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 15px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .topline { margin-bottom: 36px; }
+    .foot {
+      position: absolute;
+      left: 82px;
+      right: 82px;
+      bottom: 30px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .kicker { color: var(--mint); font-weight: 700; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { font-size: 66px; line-height: 1.05; max-width: 930px; margin-bottom: 28px; }
+    h2 { font-size: 42px; line-height: 1.12; margin-bottom: 30px; max-width: 1050px; }
+    h3 { font-size: 22px; margin-bottom: 12px; }
+    p { color: var(--muted); }
+    .lead { max-width: 880px; font-size: 25px; }
+    .accent { color: var(--accent); }
+    .mint { color: var(--mint); }
+    .grid { display: grid; gap: 18px; }
+    .two { grid-template-columns: 1fr 1fr; }
+    .three { grid-template-columns: repeat(3, 1fr); }
+    .card {
+      background: rgba(28,32,48,.88);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 23px 25px;
+    }
+    .card p { font-size: 18px; margin: 0; }
+    .tag {
+      display: inline-block;
+      border: 1px solid rgba(114,224,193,.45);
+      color: var(--mint);
+      border-radius: 99px;
+      padding: 6px 12px;
+      font-size: 15px;
+      margin: 0 8px 10px 0;
+    }
+    .note {
+      border-left: 4px solid var(--accent);
+      padding: 12px 18px;
+      color: var(--muted);
+      background: rgba(255,118,94,.07);
+      border-radius: 0 10px 10px 0;
+    }
+    .metric { font-size: 34px; font-weight: 750; color: var(--mint); display: block; margin-bottom: 7px; }
+    ul { margin: 10px 0 0; padding-left: 22px; color: var(--muted); }
+    li { margin: 8px 0; }
+    .flow { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; margin-top: 28px; }
+    .step { border-top: 2px solid var(--mint); padding: 18px 16px; background: rgba(28,32,48,.65); border-radius: 0 0 14px 14px; }
+    .step b { color: var(--accent); display: block; font-size: 15px; margin-bottom: 10px; }
+    .step p { font-size: 17px; margin: 0; }
+    .big-number { font-size: 94px; line-height: 1; color: var(--accent); font-weight: 800; }
+    .small { font-size: 15px; }
+    @page { size: 13.333in 7.5in; margin: 0; }
+    @media print {
+      html, body { width: 1280px; margin: 0; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .slide { width: 1280px; height: 720px; margin: 0; overflow: hidden; break-after: page; }
+      .slide:last-child { break-after: auto; }
+    }
+    @media screen and (max-width: 1280px) {
+      body { overflow-x: hidden; }
+      .slide {
+        width: 100%;
+        height: auto;
+        margin-bottom: 16px;
+        overflow: visible;
+        padding: clamp(30px, 5.3vw, 68px) clamp(30px, 6.4vw, 82px) 56px;
+      }
+      .foot { position: static; margin-top: 24px; }
+      h1 { font-size: clamp(40px, 5.2vw, 66px); }
+      h2 { font-size: clamp(30px, 3.3vw, 42px); }
+      .card { padding: clamp(14px, 1.8vw, 23px); }
+      .card p, li { font-size: clamp(14px, 1.4vw, 18px); }
+    }
+    @media screen and (max-width: 760px) {
+      .slide { min-height: 100vh; padding-bottom: 30px; }
+      .two, .three, .flow { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <section class="slide">
+    <div class="topline"><span class="kicker">MVP · HR tech</span><span>03 декабря 2026</span></div>
+    <h1>«Горячий стул»<br><span class="accent">безопасная обратная связь</span></h1>
+    <p class="lead">Веб-инструмент помогает командам подготовить и провести структурированную сессию обратной связи, проверить текст комментария и зафиксировать результат.</p>
+    <div style="margin-top:42px"><span class="tag">Русский язык</span><span class="tag">Текстовый анализ</span><span class="tag">MVP для команд</span></div>
+    <div class="foot"><span>Демо-продукт · не заменяет HR и юридическую экспертизу</span><span>01 / 08</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="topline"><span class="kicker">01 · проблема и аудитория</span><span>Гипотеза для проверки</span></div>
+    <h2>Командам нужен безопасный способ говорить о рабочем поведении</h2>
+    <div class="grid two">
+      <div class="card"><h3>Проблема из исходного ТЗ</h3><p>В компаниях без штатного HR руководителю может не хватать опыта, чтобы провести структурированную обратную связь, модерировать разговор и подвести итоги.</p></div>
+      <div class="card"><h3>Кому адресован MVP</h3><p>Предприниматели и руководители малого бизнеса без HR-специалиста; команда — ориентировочно 3–15 человек.</p></div>
+    </div>
+    <p class="note" style="margin-top:20px">Это постановка проблемы и сегмента из ТЗ, а не результат независимого исследования. Интервью с клиентами и подтверждённый спрос пока не представлены.</p>
+    <div class="foot"><span>Следующий шаг: 8–12 интервью с руководителями целевого сегмента</span><span>02 / 08</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="topline"><span class="kicker">02 · сценарий MVP</span><span>От подготовки к отчёту</span></div>
+    <h2>Фасилитация разбита на понятные шаги</h2>
+    <div class="flow">
+      <div class="step"><b>01 · ОБУЧЕНИЕ</b><p>Онбординг знакомит с правилами конструктивной обратной связи.</p></div>
+      <div class="step"><b>02 · СЕССИЯ</b><p>Руководитель добавляет участников и ведёт команду по этапам.</p></div>
+      <div class="step"><b>03 · ПРОВЕРКА</b><p>Текстовый комментарий проверяется на личные темы и неконструктивную формулировку.</p></div>
+      <div class="step"><b>04 · ИТОГ</b><p>История сессии и доступные сводные выводы помогают обсудить следующие шаги.</p></div>
+    </div>
+    <div class="grid two" style="margin-top:25px">
+      <div class="card"><h3>Что получает участник</h3><p>Объяснение причины замечания и пример рабочей переформулировки.</p></div>
+      <div class="card"><h3>Что получает руководитель</h3><p>Структуру процесса и данные сессии для последующего разбора.</p></div>
+    </div>
+    <div class="foot"><span>Текстовый ввод и загрузка текста — целевой MVP-сценарий по ТЗ</span><span>03 / 08</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="topline"><span class="kicker">03 · честная граница возможностей</span><span>Не выдаём план за готовую функцию</span></div>
+    <h2>Что работает сейчас — и чего пока нет</h2>
+    <div class="grid two">
+      <div class="card"><h3 class="mint">Есть в проекте</h3><ul><li>Веб-интерфейс и сценарии сессии</li><li>Локальные правила анализа текста без ключа</li><li>Необязательное расширение анализа через OpenAI API</li><li>Распознавание речи браузером, если браузер его поддерживает</li></ul></div>
+      <div class="card"><h3 class="accent">Не подтверждено / не реализовано</h3><ul><li>Whisper или серверный STT</li><li>Анализ камеры, эмоций и видео</li><li>Точность классификатора на размеченном наборе кейсов</li><li>Юридический аудит, шифрование записей и SLA</li></ul></div>
+    </div>
+    <p class="note" style="margin-top:18px">Без OPENAI_API_KEY не работает генеративный ИИ: остаётся эвристический резервный анализ. Он может ошибаться и не заменяет модератора.</p>
+    <div class="foot"><span>Аудио/видео не заявляются как возможности текущего MVP</span><span>04 / 08</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="topline"><span class="kicker">04 · измерение эффекта</span><span>Сначала базовая линия</span></div>
+    <h2>Экономия времени пока не измерена</h2>
+    <div class="grid two">
+      <div class="card"><span class="metric">До MVP</span><p>Замерить минуты руководителя на подготовку, проведение и оформление одной сессии без сервиса.</p></div>
+      <div class="card"><span class="metric">С MVP</span><p>Повторить замер на сопоставимой команде и зафиксировать время вместе с качеством результата.</p></div>
+    </div>
+    <div class="card" style="margin-top:18px"><h3>Формула для пилота</h3><p><strong>Сэкономленное время = медиана времени без продукта − медиана времени с продуктом.</strong> Отдельно учитывать размер команды, длительность и время на подготовку отчёта.</p></div>
+    <p class="small" style="margin-top:16px">До проведения пилота нельзя достоверно заявлять процент экономии или предотвращённых конфликтов.</p>
+    <div class="foot"><span>Метрика пилота: не менее 5 сопоставимых сессий; размер выборки — предварительный</span><span>05 / 08</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="topline"><span class="kicker">05 · экономика внедрения</span><span>Цифры требуют исходных данных</span></div>
+    <h2>Стоимость внедрения не подтверждена</h2>
+    <div class="grid three">
+      <div class="card"><h3>Инфраструктура</h3><p>Выбран бесплатный демо-план Render без постоянного диска. Данные в файловой системе временные; для постоянного использования потребуется отдельно выбрать платную инфраструктуру.</p></div>
+      <div class="card"><h3>ИИ и поддержка</h3><p>OpenAI API — опционально; расходы зависят от модели и объёма запросов. Также нужны поддержка и сопровождение.</p></div>
+      <div class="card"><h3>Работы команды</h3><p>Разработка, тестирование, безопасность, миграция данных и юридическая проверка — смета не предоставлена.</p></div>
+    </div>
+    <p class="note" style="margin-top:24px">В этой версии нет придуманной цены, тарифа или ROI. Перед пилотом зафиксировать регион, тариф Render, потребление API и трудозатраты; получить коммерческие цены на дату запуска.</p>
+    <div class="foot"><span>Настройка Render рассчитана на платный сервис с постоянным диском</span><span>06 / 08</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="topline"><span class="kicker">06 · запуск и ограничения</span><span>Публичная проверка MVP</span></div>
+    <h2>Развёртывание: Node.js на Render</h2>
+    <div class="grid two">
+      <div class="card"><h3>Техническая схема</h3><ul><li>Node.js + Express, порт задаёт Render</li><li>/health для проверки доступности</li><li>Временное хранилище /tmp/hotseat-data</li><li>JWT-секрет генерируется при развёртывании</li></ul></div>
+      <div class="card"><h3>Перед публикацией</h3><ul><li>Подключить приватный GitHub-репозиторий к Render</li><li>Проверить сборку и /health на публичном URL</li><li>Настроить OPENAI_API_KEY по необходимости</li><li>Использовать только тестовые данные: хранилище не постоянное</li></ul></div>
+    </div>
+    <p class="note" style="margin-top:20px">В рабочей папке нет Git-истории; локальные изменения ещё не попали в приватный GitHub-репозиторий. Render требует вход и подключение репозитория. Free-сервис засыпает после 15 минут простоя; файловые данные теряются при перезапуске. Публичный URL ещё не создан.</p>
+    <div class="foot"><span>Публичная ссылка появится после подключения репозитория в аккаунте Render</span><span>07 / 08</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="topline"><span class="kicker">07 · план проверки</span><span>Следующие 2–3 недели пилота</span></div>
+    <h2>Пилот должен подтвердить пользу, а не только работу кода</h2>
+    <div class="grid two">
+      <div class="card"><h3>1. Проверить качество</h3><p>Собрать согласованный набор допустимых и недопустимых фраз; измерить пропуски и ложные срабатывания вместе с HR-экспертом.</p></div>
+      <div class="card"><h3>2. Проверить сценарий</h3><p>Провести наблюдаемые сессии с командами целевого сегмента и собрать обратную связь участников.</p></div>
+      <div class="card"><h3>3. Проверить экономику</h3><p>Замерить время «до/сервис», инфраструктуру, API и стоимость поддержки на одну сессию.</p></div>
+      <div class="card"><h3>4. Разрешить реальные данные</h3><p>Провести ревью доступа, хранения, согласий, срока хранения и применимого законодательства. Free-хранилище теряет данные при перезапуске и простое.</p></div>
+    </div>
+    <div class="foot"><span>Показатели точности, экономии, внедрения и пользовательского тестирования пока не заявлены</span><span>08 / 08</span></div>
+  </section>
+</body>
+</html>
